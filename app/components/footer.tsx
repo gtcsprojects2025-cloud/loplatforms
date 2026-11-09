@@ -7,6 +7,8 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { commonCopy } from "@/lib/i18n/copy/common";
 
+const SOCIALS_ENABLED = false;
+
 const Footer = () => {
   const { locale } = useLocale();
   const copy = commonCopy[locale].footer;
@@ -28,7 +30,7 @@ const Footer = () => {
                   className="brightness-125"
                 />
               </div>
-              <span className="text-3xl font-black tracking-tighter">
+              <span className="text-2xl font-black tracking-tighter">
                 LO <span className="text-blue-600">PLATFORMS</span>
               </span>
             </div>
@@ -37,21 +39,24 @@ const Footer = () => {
               {copy.tagline}
             </p>
 
-            <div className="flex gap-6 text-slate-400">
-              <a href="https://linkedin.com/company/loplatforms" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="LinkedIn">LinkedIn</a>
-              <a href="https://twitter.com/loplatforms" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="Twitter">Twitter</a>
-              <a href="https://instagram.com/loplatforms" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="Instagram">Instagram</a>
-            </div>
+            {/* Social links disabled until the accounts exist — set SOCIALS_ENABLED to true and add the URLs */}
+            {SOCIALS_ENABLED && (
+              <div className="flex gap-6 text-slate-400">
+                <a href="#" className="inline-block hover:text-white hover:-translate-y-0.5 transition-all duration-300">Twitter</a>
+                <a href="#" className="inline-block hover:text-white hover:-translate-y-0.5 transition-all duration-300">LinkedIn</a>
+                <a href="#" className="inline-block hover:text-white hover:-translate-y-0.5 transition-all duration-300">Instagram</a>
+              </div>
+            )}
           </div>
 
           {/* Quick Links */}
           <div className="lg:col-span-3">
             <h5 className="font-semibold uppercase tracking-widest text-sm text-blue-500 mb-6">{copy.company}</h5>
             <ul className="space-y-4 text-slate-400">
-              <li><Link href="/about" className="hover:text-white transition-colors">{copy.aboutUs}</Link></li>
-              <li><Link href="/services" className="hover:text-white transition-colors">{copy.services}</Link></li>
-              <li><Link href="/portfolio" className="hover:text-white transition-colors">{copy.portfolio}</Link></li>
-              <li><Link href="/faq" className="hover:text-white transition-colors">{copy.faq}</Link></li>
+              <li><Link href="/about" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">{copy.aboutUs}</Link></li>
+              <li><Link href="/services" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">{copy.services}</Link></li>
+              <li><Link href="/portfolio" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">{copy.portfolio}</Link></li>
+              <li><Link href="/faq" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">{copy.faq}</Link></li>
             </ul>
           </div>
 
@@ -64,8 +69,8 @@ const Footer = () => {
                 <Mail className="w-5 h-5 mt-1 text-blue-500" />
                 <div>
                   <p className="font-medium text-white">{copy.email}</p>
-                  <a href="mailto:layo@lomediahouse.com" className="hover:text-white transition-colors">
-                    layo@lomediahouse.com
+                  <a href="mailto:support@loplatforms.com" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">
+                    support@loplatforms.com
                   </a>
                 </div>
               </div>
@@ -74,8 +79,8 @@ const Footer = () => {
                 <Phone className="w-5 h-5 mt-1 text-blue-500" />
                 <div>
                   <p className="font-medium text-white">{copy.phone}</p>
-                  <a href="tel:+19059224471" className="hover:text-white transition-colors">
-                    +1 (905) 922-4471
+                  <a href="tel:+2347011871220" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">
+                    +234 701 187 1220
                   </a>
                 </div>
               </div>

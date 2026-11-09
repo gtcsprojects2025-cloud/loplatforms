@@ -8,6 +8,7 @@ const en = {
       "We engineer powerful digital platforms that transform ideas into impact. Your vision, our expertise — together we create something extraordinary.",
     startProject: "Start your project",
     watchDemo: "Watch demo",
+    servicesCta: "Our services",
     stats: [
       { value: "250+", label: "Projects" },
       { value: "50+", label: "Team members" },
@@ -139,6 +140,7 @@ const fr: HomeCopy = {
       "Nous concevons des plateformes numériques puissantes qui transforment les idées en résultats concrets. Votre vision, notre expertise — ensemble, nous créons quelque chose d’exceptionnel.",
     startProject: "Démarrer votre projet",
     watchDemo: "Voir la démo",
+    servicesCta: "Nos services",
     stats: [
       { value: "250+", label: "Projets" },
       { value: "50+", label: "Membres d’équipe" },

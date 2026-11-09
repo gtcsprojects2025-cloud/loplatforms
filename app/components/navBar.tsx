@@ -24,14 +24,17 @@ export default function NavBar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close dropdown on Escape
+  // Stop the page behind the mobile menu from scrolling; close it on Escape
   useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setServicesOpen(false);
-    };
+    if (!isMenuOpen) return;
+    const handleKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsMenuOpen(false);
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [isMenuOpen]);
 
   const services = [
     { label: copy.serviceAll, href: "/services" },
@@ -62,7 +65,7 @@ export default function NavBar() {
                 className="transition-transform group-hover:rotate-12"
               />
             </div>
-            <span className="text-2xl font-black tracking-tighter text-slate-900">
+            <span className="text-xl sm:text-2xl font-black tracking-tighter text-slate-900">
               LO <span className="text-blue-600">PLATFORMS</span>
             </span>
           </Link>
@@ -71,14 +74,14 @@ export default function NavBar() {
           <div className="hidden lg:flex items-center gap-10">
             <Link
               href="/"
-              className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
+              className="nav-link text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
               {copy.home}
             </Link>
 
             <Link
               href="/about"
-              className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
+              className="nav-link text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
               {copy.about}
             </Link>
@@ -94,7 +97,7 @@ export default function NavBar() {
     type="button"
     aria-expanded={servicesOpen}
     aria-haspopup="true"
-    className="flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors py-2"
+    className="nav-link flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors py-2"
   >
     {copy.services}
     <ChevronDown
@@ -128,21 +131,21 @@ export default function NavBar() {
             {/* Blog — NEW */}
             <Link
               href="/blog"
-              className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
+              className="nav-link text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
               {copy.blog}
             </Link>
 
             <Link
               href="/faq"
-              className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
+              className="nav-link text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
               {copy.faq}
             </Link>
 
             <Link
               href="/contact"
-              className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
+              className="nav-link text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
               {copy.contact}
             </Link>
@@ -153,13 +156,7 @@ export default function NavBar() {
           {/* CTA Button */}
           <Link
             href="/contact"
-              onClick={() =>
-                  sendGAEvent('event', 'button_click', {
-                    value: 'Start your project',
-                    // any other parameters
-                  })
-                }
-            className="hidden lg:block bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-600 transition-all"
+            className="hidden lg:block bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-600 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-600/30 transition-all duration-300"
           >
             {copy.startProject}
           </Link>
@@ -173,10 +170,11 @@ export default function NavBar() {
             {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
+      </nav>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu — rendered outside <nav>: its backdrop-blur would otherwise clip this fixed panel to the nav's height */}
         {isMenuOpen && (
-          <div className="lg:hidden fixed inset-0 bg-white z-[110] pt-20 px-6 overflow-auto">
+          <div className="lg:hidden fixed inset-0 bg-white z-[110] pt-24 pb-10 px-6 overflow-y-auto animate-menu-in">
             <div className="flex flex-col gap-6 text-lg font-medium">
               <Link href="/" onClick={() => setIsMenuOpen(false)}>
                 {copy.home}
@@ -238,7 +236,6 @@ export default function NavBar() {
             </div>
           </div>
         )}
-      </nav>
     </>
   );
 }

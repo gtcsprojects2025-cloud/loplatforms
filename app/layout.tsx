@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
+import ScrollReveal from "./components/scrollReveal";
 import "./globals.css";
 import NavBar from "./components/navBar";
 import Footer from "./components/footer";
@@ -12,8 +13,8 @@ import {
   toLocale,
 } from "@/lib/i18n/config";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -81,18 +82,18 @@ export default async function RootLayout({
   return (
     <html
       lang={localeHtmlLang[locale]}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-black">
         <LocaleProvider initialLocale={locale}>
+          <ScrollReveal />
           <NavBar />
           {children}
           <Footer />
         </LocaleProvider>
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        )}
       </body>
+      {/* Set NEXT_PUBLIC_GA_ID (e.g. G-XXXXXXX) in .env.local / your host to enable Google Analytics */}
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }
