@@ -4,53 +4,26 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import PageHeader from "../components/pageHeader";
 import { Layers, ArrowRight, Zap, ShieldCheck, Users, Award, BarChart3 } from 'lucide-react';
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { serviceDetailsCopy } from "@/lib/i18n/copy/serviceDetails";
 
 const WebDev = () => {
-  const benefits = [
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: "High Performance",
-      desc: "Lightning-fast applications with excellent user experience and scalability."
-    },
-    {
-      icon: <ShieldCheck className="w-8 h-8" />,
-      title: "Enterprise Security",
-      desc: "Built with modern security standards and data protection best practices."
-    },
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: "User Focused",
-      desc: "Intuitive interfaces that improve productivity and user adoption."
-    },
-    {
-      icon: <BarChart3 className="w-8 h-8" />,
-      title: "Real-time Insights",
-      desc: "Powerful dashboards and analytics to help you make data-driven decisions."
-    },
+  const { locale } = useLocale();
+  const copy = serviceDetailsCopy[locale].webApp;
+
+  const benefitIcons = [
+    <Zap key="performance" className="w-8 h-8" />,
+    <ShieldCheck key="security" className="w-8 h-8" />,
+    <Users key="user" className="w-8 h-8" />,
+    <BarChart3 key="insights" className="w-8 h-8" />,
   ];
 
-  const faqs = [
-    {
-      question: "What is the difference between a website and a web app?",
-      answer: "A website is mostly informational, while a web app is interactive and performs specific functions like internal tools, dashboards, booking systems, or customer portals."
-    },
-    {
-      question: "How long does it take to build a web application?",
-      answer: "Most web applications take between 8 to 16 weeks, depending on complexity, features, integrations, and design requirements."
-    },
-    {
-      question: "Are your web apps mobile-friendly?",
-      answer: "Yes. All our web applications are fully responsive and work seamlessly across desktops, tablets, and mobile devices."
-    },
-    {
-      question: "Can you integrate with existing systems?",
-      answer: "Absolutely. We specialize in integrating web apps with CRMs, payment gateways, ERPs, databases, and third-party APIs."
-    },
-    {
-      question: "Do you provide ongoing maintenance and support?",
-      answer: "Yes. We offer flexible maintenance packages to keep your web app secure, updated, and performing optimally."
-    },
-  ];
+  const benefits = copy.benefits.map((benefit, i) => ({
+    ...benefit,
+    icon: benefitIcons[i],
+  }));
+
+  const faqs = copy.faqs;
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -72,14 +45,14 @@ const WebDev = () => {
         <div className="max-w-5xl mx-auto px-6 text-center relative">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-3 rounded-full mb-8">
             <Layers className="w-5 h-5" />
-            <span className="text-sm font-medium tracking-widest uppercase">Intelligent Systems</span>
+            <span className="text-sm font-medium tracking-widest uppercase">{copy.heroBadge}</span>
           </div>
           
           <h1 className="text-5xl md:text-6xl font-bold tracking-tighter leading-tight mb-6">
-            Web apps that drive<br />real business growth
+            {copy.heroTitle1}<br />{copy.heroTitle2}
           </h1>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            We build secure, scalable, and high-performing web applications tailored to your unique operational needs.
+            {copy.heroSubtitle}
           </p>
         </div>
       </section>
@@ -95,20 +68,18 @@ const WebDev = () => {
               </div>
               
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-slate-900">
-                Custom Web Applications<br />Built for Performance
+                {copy.mainTitle1}<br />{copy.mainTitle2}
               </h2>
               
               <p className="text-lg text-slate-600 leading-relaxed">
-                We develop secure, scalable, and intuitive web applications that streamline operations, 
-                boost productivity, and support business growth. From internal tools to complex enterprise platforms — 
-                we turn your ideas into powerful digital systems.
+                {copy.mainBody}
               </p>
 
               <Link 
                 href="/contact"
                 className="inline-flex items-center gap-3 bg-slate-900 hover:bg-blue-600 text-white px-8 py-4 rounded-2xl font-semibold transition-all group"
               >
-                Start Building Your Web App
+                {copy.mainCta}
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -124,8 +95,8 @@ const WebDev = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 
                 <div className="absolute bottom-8 left-8 text-white">
-                  <div className="uppercase text-blue-400 text-xs tracking-widest font-medium">Enterprise Solutions</div>
-                  <div className="text-2xl font-bold mt-1">Powerful Web Applications</div>
+                  <div className="uppercase text-blue-400 text-xs tracking-widest font-medium">{copy.imageEyebrow}</div>
+                  <div className="text-2xl font-bold mt-1">{copy.imageTitle}</div>
                 </div>
               </div>
             </div>
@@ -137,7 +108,7 @@ const WebDev = () => {
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <h2 className="text-4xl font-bold tracking-tighter">Why Our Web Apps Stand Out</h2>
+            <h2 className="text-4xl font-bold tracking-tighter">{copy.benefitsTitle}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -158,7 +129,7 @@ const WebDev = () => {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <h2 className="text-4xl font-bold tracking-tighter">Frequently Asked Questions</h2>
+            <h2 className="text-4xl font-bold tracking-tighter">{copy.faqTitle}</h2>
           </div>
 
           <div className="space-y-6">
@@ -176,16 +147,16 @@ const WebDev = () => {
       <section className="py-28 bg-slate-900 text-white text-center">
         <div className="max-w-3xl mx-auto px-6">
           <h3 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6">
-            Ready to transform your operations?
+            {copy.finalTitle}
           </h3>
           <p className="text-slate-400 text-lg mb-10">
-            Let’s build a powerful, secure, and scalable web application for your business.
+            {copy.finalDescription}
           </p>
           <Link 
             href="/contact"
             className="inline-flex items-center gap-3 bg-white text-slate-900 px-10 py-5 rounded-full font-semibold text-lg hover:bg-blue-600 hover:text-white transition-all"
           >
-            Start Your Project
+            {copy.finalCta}
             <ArrowRight />
           </Link>
         </div>

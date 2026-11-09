@@ -4,49 +4,26 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import PageHeader from "../components/pageHeader";
 import { Database, ArrowRight, ShieldCheck, Zap, Users, Award, Cloud } from 'lucide-react';
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { serviceDetailsCopy } from "@/lib/i18n/copy/serviceDetails";
 
 const ITInfrastructure = () => {
-  const benefits = [
-    {
-      icon: <ShieldCheck className="w-8 h-8" />,
-      title: "Enterprise Security",
-      desc: "Advanced protection with encryption, access control, and continuous monitoring."
-    },
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: "High Performance",
-      desc: "Optimized systems built for speed, reliability, and maximum uptime."
-    },
-    {
-      icon: <Cloud className="w-8 h-8" />,
-      title: "Cloud Native",
-      desc: "Modern, scalable infrastructure designed for today's cloud-first world."
-    },
-    {
-      icon: <Award className="w-8 h-8" />,
-      title: "Future Proof",
-      desc: "Built to grow effortlessly as your organization expands."
-    },
+  const { locale } = useLocale();
+  const copy = serviceDetailsCopy[locale].infrastructure;
+
+  const benefitIcons = [
+    <ShieldCheck key="security" className="w-8 h-8" />,
+    <Zap key="performance" className="w-8 h-8" />,
+    <Cloud key="cloud" className="w-8 h-8" />,
+    <Award key="future" className="w-8 h-8" />,
   ];
 
-  const faqs = [
-    {
-      question: "What is LO Platform Technical Infrastructure?",
-      answer: "A structured, secure, and scalable technology foundation that supports communication, data management, automation, and long-term growth."
-    },
-    {
-      question: "Is it suitable for both new and existing systems?",
-      answer: "Yes. We specialize in building new infrastructure as well as modernizing and optimizing legacy systems."
-    },
-    {
-      question: "How secure is your infrastructure solution?",
-      answer: "We follow industry best practices with multi-layered security, encryption, regular audits, and strict access controls."
-    },
-    {
-      question: "Can the infrastructure scale with our growth?",
-      answer: "Absolutely. Scalability is a core principle — your systems can expand seamlessly without major overhauls."
-    },
-  ];
+  const benefits = copy.benefits.map((benefit, i) => ({
+    ...benefit,
+    icon: benefitIcons[i],
+  }));
+
+  const faqs = copy.faqs;
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -68,14 +45,14 @@ const ITInfrastructure = () => {
         <div className="max-w-5xl mx-auto px-6 text-center relative">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-3 rounded-full mb-8">
             <Database className="w-5 h-5" />
-            <span className="text-sm font-medium tracking-widest uppercase">Enterprise Foundation</span>
+            <span className="text-sm font-medium tracking-widest uppercase">{copy.heroBadge}</span>
           </div>
           
           <h1 className="text-5xl md:text-6xl font-bold tracking-tighter leading-tight mb-6">
-            The backbone your<br />organization can trust
+            {copy.heroTitle1}<br />{copy.heroTitle2}
           </h1>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            We design and implement robust, secure, and scalable technical infrastructure that powers mission-critical operations.
+            {copy.heroSubtitle}
           </p>
         </div>
       </section>
@@ -91,20 +68,18 @@ const ITInfrastructure = () => {
               </div>
               
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-slate-900">
-                Reliable Infrastructure.<br />Real Business Impact.
+                {copy.mainTitle1}<br />{copy.mainTitle2}
               </h2>
               
               <p className="text-lg text-slate-600 leading-relaxed">
-                We deliver structured, future-ready technology frameworks that support seamless communication, 
-                secure data management, automation, and effortless scalability. Whether you're starting fresh or 
-                upgrading existing systems, we ensure your infrastructure becomes a competitive advantage.
+                {copy.mainBody}
               </p>
 
               <Link 
                 href="/contact"
                 className="inline-flex items-center gap-3 bg-slate-900 hover:bg-blue-600 text-white px-8 py-4 rounded-2xl font-semibold transition-all group"
               >
-                Build Your Foundation
+                {copy.mainCta}
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -120,8 +95,8 @@ const ITInfrastructure = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
                 
                 <div className="absolute bottom-8 left-8 text-white">
-                  <div className="uppercase text-blue-400 text-xs tracking-widest font-medium">Enterprise Grade</div>
-                  <div className="text-2xl font-bold mt-1">Modern Infrastructure</div>
+                  <div className="uppercase text-blue-400 text-xs tracking-widest font-medium">{copy.imageEyebrow}</div>
+                  <div className="text-2xl font-bold mt-1">{copy.imageTitle}</div>
                 </div>
               </div>
             </div>
@@ -133,7 +108,7 @@ const ITInfrastructure = () => {
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <h2 className="text-4xl font-bold tracking-tighter">Why Our Infrastructure Stands Out</h2>
+            <h2 className="text-4xl font-bold tracking-tighter">{copy.benefitsTitle}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -154,7 +129,7 @@ const ITInfrastructure = () => {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <h2 className="text-4xl font-bold tracking-tighter">Frequently Asked Questions</h2>
+            <h2 className="text-4xl font-bold tracking-tighter">{copy.faqTitle}</h2>
           </div>
 
           <div className="space-y-6">
@@ -172,16 +147,16 @@ const ITInfrastructure = () => {
       <section className="py-28 bg-gradient-to-br from-slate-900 to-zinc-900 text-white text-center">
         <div className="max-w-3xl mx-auto px-6">
           <h3 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6">
-            Ready to build a stronger foundation?
+            {copy.finalTitle}
           </h3>
           <p className="text-slate-400 text-lg mb-10">
-            Let’s design infrastructure that supports your growth for years to come.
+            {copy.finalDescription}
           </p>
           <Link 
             href="/contact"
             className="inline-flex items-center gap-3 bg-white text-slate-900 px-10 py-5 rounded-full font-semibold text-lg hover:bg-blue-600 hover:text-white transition-all"
           >
-            Get Started Today
+            {copy.finalCta}
             <ArrowRight />
           </Link>
         </div>

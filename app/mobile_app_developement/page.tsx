@@ -4,49 +4,26 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import PageHeader from "../components/pageHeader";
 import { Smartphone, ArrowRight, Zap, Users, Award, Globe, ShieldCheck } from 'lucide-react';
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { serviceDetailsCopy } from "@/lib/i18n/copy/serviceDetails";
 
 const AppDev = () => {
-  const benefits = [
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: "User-Centered Design",
-      desc: "Beautiful, intuitive interfaces that users love and engage with."
-    },
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: "High Performance",
-      desc: "Fast, responsive apps with smooth animations and optimal battery usage."
-    },
-    {
-      icon: <Globe className="w-8 h-8" />,
-      title: "Cross-Platform",
-      desc: "Seamless experience on both iOS and Android from a single codebase."
-    },
-    {
-      icon: <ShieldCheck className="w-8 h-8" />,
-      title: "Secure & Reliable",
-      desc: "Built with security best practices and robust backend integration."
-    },
+  const { locale } = useLocale();
+  const copy = serviceDetailsCopy[locale].mobileApp;
+
+  const benefitIcons = [
+    <Users key="design" className="w-8 h-8" />,
+    <Zap key="performance" className="w-8 h-8" />,
+    <Globe key="cross" className="w-8 h-8" />,
+    <ShieldCheck key="secure" className="w-8 h-8" />,
   ];
 
-  const faqs = [
-    {
-      question: "What platforms do you develop for?",
-      answer: "We build native and cross-platform mobile applications for both iOS and Android using the latest technologies."
-    },
-    {
-      question: "How long does it take to develop a mobile app?",
-      answer: "Timelines typically range from 8 to 20 weeks depending on complexity, features, and design requirements."
-    },
-    {
-      question: "Do you provide both design and development?",
-      answer: "Yes. We offer end-to-end services — from UI/UX design to development, testing, deployment, and ongoing maintenance."
-    },
-    {
-      question: "Can you integrate with existing systems?",
-      answer: "Absolutely. We specialize in integrating mobile apps with backend systems, APIs, databases, and third-party services."
-    },
-  ];
+  const benefits = copy.benefits.map((benefit, i) => ({
+    ...benefit,
+    icon: benefitIcons[i],
+  }));
+
+  const faqs = copy.faqs;
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -68,14 +45,14 @@ const AppDev = () => {
         <div className="max-w-5xl mx-auto px-6 text-center relative">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-3 rounded-full mb-8">
             <Smartphone className="w-5 h-5" />
-            <span className="text-sm font-medium tracking-widest uppercase">Mobile Excellence</span>
+            <span className="text-sm font-medium tracking-widest uppercase">{copy.heroBadge}</span>
           </div>
           
           <h1 className="text-5xl md:text-6xl font-bold tracking-tighter leading-tight mb-6">
-            Apps that users<br />love to use
+            {copy.heroTitle1}<br />{copy.heroTitle2}
           </h1>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            We design and develop high-performance mobile applications that deliver exceptional user experiences and drive business results.
+            {copy.heroSubtitle}
           </p>
         </div>
       </section>
@@ -91,19 +68,18 @@ const AppDev = () => {
               </div>
               
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-slate-900">
-                Intuitive. Fast.<br />Built for Growth.
+                {copy.mainTitle1}<br />{copy.mainTitle2}
               </h2>
               
               <p className="text-lg text-slate-600 leading-relaxed">
-                We create seamless mobile experiences across iOS and Android that combine beautiful design with powerful functionality. 
-                From concept to launch, we deliver apps that are fast, reliable, and centered around your users.
+                {copy.mainBody}
               </p>
 
               <Link 
                 href="/contact"
                 className="inline-flex items-center gap-3 bg-slate-900 hover:bg-blue-600 text-white px-8 py-4 rounded-2xl font-semibold transition-all group"
               >
-                Start Your App Project
+                {copy.mainCta}
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -119,8 +95,8 @@ const AppDev = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 
                 <div className="absolute bottom-8 left-8 text-white">
-                  <div className="uppercase text-blue-400 text-xs tracking-widest font-medium">iOS & Android</div>
-                  <div className="text-2xl font-bold mt-1">Exceptional Mobile Experiences</div>
+                  <div className="uppercase text-blue-400 text-xs tracking-widest font-medium">{copy.imageEyebrow}</div>
+                  <div className="text-2xl font-bold mt-1">{copy.imageTitle}</div>
                 </div>
               </div>
             </div>
@@ -132,7 +108,7 @@ const AppDev = () => {
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <h2 className="text-4xl font-bold tracking-tighter">Why Choose Our Mobile Solutions</h2>
+            <h2 className="text-4xl font-bold tracking-tighter">{copy.benefitsTitle}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -153,7 +129,7 @@ const AppDev = () => {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <h2 className="text-4xl font-bold tracking-tighter">Frequently Asked Questions</h2>
+            <h2 className="text-4xl font-bold tracking-tighter">{copy.faqTitle}</h2>
           </div>
 
           <div className="space-y-6">
@@ -171,16 +147,16 @@ const AppDev = () => {
       <section className="py-28 bg-slate-900 text-white text-center">
         <div className="max-w-3xl mx-auto px-6">
           <h3 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6">
-            Ready to launch your mobile app?
+            {copy.finalTitle}
           </h3>
           <p className="text-slate-400 text-lg mb-10">
-            Let’s bring your idea to life with a beautiful, high-performing mobile experience.
+            {copy.finalDescription}
           </p>
           <Link 
             href="/contact"
             className="inline-flex items-center gap-3 bg-white text-slate-900 px-10 py-5 rounded-full font-semibold text-lg hover:bg-blue-600 hover:text-white transition-all"
           >
-            Start Your Project
+            {copy.finalCta}
             <ArrowRight />
           </Link>
         </div>

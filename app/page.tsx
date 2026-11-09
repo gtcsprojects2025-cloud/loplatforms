@@ -23,87 +23,66 @@ import {
 } from "lucide-react";
 
 import HeroSection from "./components/hero";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { homeCopy } from "@/lib/i18n/copy/home";
 
 const HomePage = () => {
-  const services = [
-    {
-      title: "Website Design",
-      icon: <Monitor className="w-7 h-7" />,
-      gradient: "from-blue-500 to-indigo-600",
-      short: "Attractive websites that perform and bring results.",
-      features: ["Responsive Design", "SEO Optimized", "Fast Loading"],
-    },
-    {
-      title: "Web App Development",
-      icon: <Layers className="w-7 h-7" />,
-      gradient: "from-purple-500 to-pink-600",
-      short: "Powerful systems that streamline productivity and growth.",
-      features: ["Scalable Architecture", "API Integration", "Real-time Data"],
-    },
-    {
-      title: "Mobile App Development",
-      icon: <Smartphone className="w-7 h-7" />,
-      gradient: "from-emerald-500 to-teal-600",
-      short: "Seamless user experiences across iOS and Android.",
-      features: ["Cross-platform", "Push Notifications", "Offline Mode"],
-    },
-    {
-      title: "Technical Infrastructure",
-      icon: <Database className="w-7 h-7" />,
-      gradient: "from-rose-500 to-orange-600",
-      short: "Reliable technical backbone for organizations.",
-      features: ["Cloud Native", "High Security", "24/7 Monitoring"],
-    },
+  const { locale } = useLocale();
+  const copy = homeCopy[locale];
+
+  const serviceMeta = [
+    { icon: <Monitor className="w-7 h-7" />, gradient: "from-blue-500 to-indigo-600" },
+    { icon: <Layers className="w-7 h-7" />, gradient: "from-purple-500 to-pink-600" },
+    { icon: <Smartphone className="w-7 h-7" />, gradient: "from-emerald-500 to-teal-600" },
+    { icon: <Database className="w-7 h-7" />, gradient: "from-rose-500 to-orange-600" },
   ];
 
-  const portfolio = [
-    {
-      title: "Global Ministry Portal",
-      category: "Web Infrastructure",
-      desc: "A unified CMS and distribution platform serving content to 50+ countries with localized caching.",
-      img: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=80",
-    },
-    {
-      title: "SecureAuth Enterprise",
-      category: "Cybersecurity",
-      desc: "High-security biometric authentication bridge for financial and sensitive data environments.",
-      img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
-    },
-    {
-      title: "DataStream Analytics",
-      category: "Web App Development",
-      desc: "Real-time visualization engine for complex logistical networks and supply chain monitoring.",
-      img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-    },
+  const services = copy.services.items.map((item, i) => ({
+    ...item,
+    ...serviceMeta[i],
+  }));
+
+  const portfolioImages = [
+    "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
   ];
 
-  const testimonials = [
-    {
-      quote: "LO Platform didn't just build a website; they engineered a foundational system that transformed how we interact with our global community.",
-      author: "David Richardson",
-      org: "Director, Global Reach Initiative",
-      img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&h=200&q=80",
-    },
-    {
-      quote: "Their focus on scalability saved us months of rework when our user base doubled overnight. They build for the future, not just today.",
-      author: "Sarah Jenkins",
-      org: "CTO, NextStream Media",
-      img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80",
-    },
+  const portfolio = copy.portfolio.items.map((item, i) => ({
+    ...item,
+    img: portfolioImages[i],
+  }));
+
+  const testimonialImages = [
+    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&h=200&q=80",
+    "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80",
   ];
 
-  const team = [
-    { name: "John Olumutimi", role: "Chief Operations Officer", img: "/john_2.png" },
-    { name: "Kennie Oyinloye", role: "Chief Technology Officer", img: "/Kennie.jpg" },
-    { name: "Layo Obidike", role: "Chief Executive Officer", img: "/layo.jpeg" },
+  const testimonials = copy.testimonials.items.map((item, i) => ({
+    ...item,
+    img: testimonialImages[i],
+  }));
+
+  const teamMeta = [
+    { name: "John Olumutimi", role: "coo" as const, img: "/john_2.png" },
+    { name: "Kennie Oyinloye", role: "cto" as const, img: "/Kennie.jpg" },
+    { name: "Layo Obidike", role: "ceo" as const, img: "/layo.jpeg" },
   ];
 
-  const stats = [
-    { label: "Systems Deployed", value: "250+", icon: <TrendingUp className="w-5 h-5" /> },
-    { label: "Uptime Guaranteed", value: "99.9%", icon: <Zap className="w-5 h-5" /> },
-    { label: "Users Reached", value: "1.2M", icon: <Globe className="w-5 h-5" /> },
-    { label: "Security Audits", value: "100%", icon: <ShieldCheck className="w-5 h-5" /> },
+  const team = teamMeta.map((member) => ({
+    name: member.name,
+    role: copy.team.roles[member.role],
+    img: member.img,
+  }));
+
+  const statIcons = [
+    <TrendingUp key="systems" className="w-5 h-5" />,
+    <Zap key="uptime" className="w-5 h-5" />,
+    <Globe key="users" className="w-5 h-5" />,
+    <ShieldCheck key="audits" className="w-5 h-5" />,
   ];
+
+  const stats = copy.stats.map((stat, i) => ({ ...stat, icon: statIcons[i] }));
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -170,18 +149,17 @@ const HomePage = () => {
               <div className="fade-up">
                 <div className="inline-flex items-center gap-2 bg-blue-50 rounded-full px-4 py-2 mb-6">
                   <Target className="w-4 h-4 text-blue-600" />
-                  <span className="text-sm font-semibold text-blue-600 uppercase tracking-wider">Our Mission</span>
+                  <span className="text-sm font-semibold text-blue-600 uppercase tracking-wider">{copy.mission.eyebrow}</span>
                 </div>
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1] tracking-tighter">
-                  Beyond Digital{" "}
-                  <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Products.</span>
+                  {copy.mission.titleLine}{" "}
+                  <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">{copy.mission.titleHighlight}</span>
                 </h2>
                 <p className="text-lg text-slate-600 mt-6 leading-relaxed">
-                  We work closely with our clients to translate vision and ideas into powerful digital
-                  experiences that serve real-world needs.
+                  {copy.mission.description}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  {["Zero-downtime architecture", "Enterprise security", "Global scalability"].map((item, i) => (
+                  {copy.mission.badges.map((item, i) => (
                     <div key={i} className="flex items-center gap-2 bg-slate-50 rounded-full px-4 py-2">
                       <CheckCircle2 className="w-4 h-4 text-blue-600" />
                       <span className="text-sm text-slate-700">{item}</span>
@@ -198,15 +176,15 @@ const HomePage = () => {
                     </div>
                     <div>
                       <p className="text-slate-600 text-lg leading-relaxed italic">
-                        "From concept to deployment, our team ensures every solution is aligned with your goals and built for long-term success."
+                        {copy.mission.quote}
                       </p>
                       <div className="mt-6 flex items-center gap-3 pt-4 border-t border-slate-100">
                         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold">
                           LO
                         </div>
                         <div>
-                          <div className="font-semibold text-slate-900">Leadership Team</div>
-                          <div className="text-sm text-blue-600">LO Platform</div>
+                          <div className="font-semibold text-slate-900">{copy.mission.quoteAuthor}</div>
+                          <div className="text-sm text-blue-600">{copy.mission.quoteOrg}</div>
                         </div>
                       </div>
                     </div>
@@ -221,9 +199,9 @@ const HomePage = () => {
         <section className="py-28 bg-slate-50">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="text-center mb-16 fade-up">
-              <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">What We Do</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mt-3">Core Capabilities</h2>
-              <p className="text-slate-600 max-w-2xl mx-auto mt-4">Comprehensive digital solutions tailored to your needs.</p>
+              <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider">{copy.services.eyebrow}</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mt-3">{copy.services.title}</h2>
+              <p className="text-slate-600 max-w-2xl mx-auto mt-4">{copy.services.subtitle}</p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -258,7 +236,7 @@ const HomePage = () => {
                 })
               }
               href="/services" className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transition-all">
-                Explore All Services <ArrowRight className="w-4 h-4" />
+                {copy.services.exploreAll} <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -270,12 +248,12 @@ const HomePage = () => {
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 fade-up">
               <div>
                 <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider flex items-center gap-2">
-                  <Briefcase className="w-4 h-4" /> Case Studies
+                  <Briefcase className="w-4 h-4" /> {copy.portfolio.eyebrow}
                 </span>
-                <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mt-2">Strategic Portfolio</h2>
+                <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mt-2">{copy.portfolio.title}</h2>
               </div>
               <Link href="/portfolio" className="text-slate-600 font-medium hover:text-blue-600 transition-colors flex items-center gap-1">
-                View All Works <ChevronRight className="w-4 h-4" />
+                {copy.portfolio.viewAll} <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
 
@@ -309,11 +287,11 @@ const HomePage = () => {
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="text-center mb-16 fade-up">
               <span className="text-blue-600 font-semibold text-sm uppercase tracking-wider flex items-center justify-center gap-2">
-                <Users className="w-4 h-4" /> The Team
+                <Users className="w-4 h-4" /> {copy.team.eyebrow}
               </span>
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mt-3">Expert Minds. Focused Mission.</h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mt-3">{copy.team.title}</h2>
               <p className="text-slate-600 max-w-2xl mx-auto mt-4">
-                Our team consists of high-level architects, security experts, and designers who share a singular vision.
+                {copy.team.subtitle}
               </p>
             </div>
 
@@ -345,7 +323,7 @@ const HomePage = () => {
                 href="/about"
                 className="inline-flex items-center gap-2 bg-slate-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-600 transition-all duration-300"
               >
-                Meet the Team <ArrowRight className="w-4 h-4" />
+                {copy.team.cta} <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -359,9 +337,9 @@ const HomePage = () => {
 
           <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
             <div className="text-center mb-16 fade-up">
-              <span className="text-blue-400 font-semibold text-sm uppercase tracking-wider">Testimonials</span>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mt-3">Client Impact</h2>
-              <p className="text-slate-300 max-w-2xl mx-auto mt-4">What our clients say about working with us</p>
+              <span className="text-blue-400 font-semibold text-sm uppercase tracking-wider">{copy.testimonials.eyebrow}</span>
+              <h2 className="text-4xl md:text-5xl font-bold text-white mt-3">{copy.testimonials.title}</h2>
+              <p className="text-slate-300 max-w-2xl mx-auto mt-4">{copy.testimonials.subtitle}</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -397,11 +375,11 @@ const HomePage = () => {
           <div className="relative z-10 max-w-4xl mx-auto text-center px-6">
             <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 mb-6 backdrop-blur-sm">
               <Sparkles className="w-4 h-4 text-white" />
-              <span className="text-sm font-medium text-white">Let's Work Together</span>
+              <span className="text-sm font-medium text-white">{copy.cta.badge}</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to transform your digital presence?</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">{copy.cta.title}</h2>
             <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
-              Let's create something extraordinary together. Get in touch and let's start building the future.
+              {copy.cta.description}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <button
@@ -414,7 +392,7 @@ const HomePage = () => {
                   }
                 className="bg-white text-slate-900 px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-300 hover:scale-105"
               >
-                Start a Conversation
+                {copy.cta.primary}
               </button>
               <button
                 type="button"
@@ -426,7 +404,7 @@ const HomePage = () => {
                 }
                 className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all duration-300"
               >
-                View Our Work
+                {copy.cta.secondary}
               </button>
             </div>
           </div>

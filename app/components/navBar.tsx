@@ -5,8 +5,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { sendGAEvent } from "@next/third-parties/google"; // Import the GA event function
+import LanguageSelector from "./languageSelector";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { commonCopy } from "@/lib/i18n/copy/common";
 
 export default function NavBar() {
+  const { locale } = useLocale();
+  const copy = commonCopy[locale].nav;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -29,12 +34,12 @@ export default function NavBar() {
   }, []);
 
   const services = [
-    { label: "All Services", href: "/services" },
-    { label: "Website Design", href: "/website_design" },
-    { label: "Web App Development", href: "/web_app_developement" },
-    { label: "Mobile App Development", href: "/mobile_app_developement" },
-    { label: "Technical Infrastructure", href: "/IT_Infrastructure" },
-    { label: "Web Application Guide", href: "/web-application-development-company-in-nigeria" },
+    { label: copy.serviceAll, href: "/services" },
+    { label: copy.serviceWebsiteDesign, href: "/website_design" },
+    { label: copy.serviceWebApp, href: "/web_app_developement" },
+    { label: copy.serviceMobileApp, href: "/mobile_app_developement" },
+    { label: copy.serviceInfrastructure, href: "/IT_Infrastructure" },
+    { label: copy.serviceGuide, href: "/web-application-development-company-in-nigeria" },
   ];
 
   return (
@@ -68,14 +73,14 @@ export default function NavBar() {
               href="/"
               className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
-              Home
+              {copy.home}
             </Link>
 
             <Link
               href="/about"
               className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
-              About
+              {copy.about}
             </Link>
 
             {/* Services Dropdown */}
@@ -91,7 +96,7 @@ export default function NavBar() {
     aria-haspopup="true"
     className="flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors py-2"
   >
-    Services
+    {copy.services}
     <ChevronDown
       size={16}
       className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`}
@@ -125,22 +130,24 @@ export default function NavBar() {
               href="/blog"
               className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
-              Blog
+              {copy.blog}
             </Link>
 
             <Link
               href="/faq"
               className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
-              FAQ
+              {copy.faq}
             </Link>
 
             <Link
               href="/contact"
               className="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
             >
-              Contact
+              {copy.contact}
             </Link>
+
+            <LanguageSelector />
           </div>
 
           {/* CTA Button */}
@@ -154,14 +161,14 @@ export default function NavBar() {
                 }
             className="hidden lg:block bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-600 transition-all"
           >
-            Start a Project
+            {copy.startProject}
           </Link>
 
           {/* Mobile Menu Button */}
           <button
             className="lg:hidden p-2 text-slate-900"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={copy.toggleMenu}
           >
             {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
@@ -172,10 +179,10 @@ export default function NavBar() {
           <div className="lg:hidden fixed inset-0 bg-white z-[110] pt-20 px-6 overflow-auto">
             <div className="flex flex-col gap-6 text-lg font-medium">
               <Link href="/" onClick={() => setIsMenuOpen(false)}>
-                Home
+                {copy.home}
               </Link>
               <Link href="/about" onClick={() => setIsMenuOpen(false)}>
-                About Us
+                {copy.aboutUs}
               </Link>
 
               {/* Mobile Services Accordion */}
@@ -186,7 +193,7 @@ export default function NavBar() {
                   aria-expanded={mobileServicesOpen}
                   className="flex items-center justify-between w-full text-left"
                 >
-                  Services
+                  {copy.services}
                   <ChevronDown
                     className={`transition-transform ${mobileServicesOpen ? 'rotate-180' : ''}`}
                   />
@@ -209,22 +216,24 @@ export default function NavBar() {
 
               {/* Blog — NEW */}
               <Link href="/blog" onClick={() => setIsMenuOpen(false)}>
-                Blog
+                {copy.blog}
               </Link>
 
               <Link href="/faq" onClick={() => setIsMenuOpen(false)}>
-                FAQ
+                {copy.faq}
               </Link>
               <Link href="/contact" onClick={() => setIsMenuOpen(false)}>
-                Contact
+                {copy.contact}
               </Link>
+
+              <LanguageSelector variant="mobile" />
 
               <Link
                 href="/contact"
                 className="mt-6 bg-blue-600 text-white py-4 rounded-2xl text-center font-semibold"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Start a Project
+                {copy.startProject}
               </Link>
             </div>
           </div>

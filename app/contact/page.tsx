@@ -11,8 +11,12 @@ import {
   CheckCircle2 
 } from 'lucide-react';
 import Link from 'next/link';
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { contactCopy } from "@/lib/i18n/copy/contact";
 
 const Contact = () => {
+  const { locale } = useLocale();
+  const copy = contactCopy[locale];
   const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [formData, setFormData] = useState({
     name: '',
@@ -53,7 +57,7 @@ const Contact = () => {
 
   return (
     <>
-      <PageHeader title="Connect With Us" subtitle="Start a Conversation" />
+      <PageHeader title={copy.header.title} subtitle={copy.header.subtitle} />
 
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
@@ -63,10 +67,10 @@ const Contact = () => {
             <div className="reveal">
               <div className="mb-12">
                 <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-slate-900 leading-tight mb-6">
-                  Let's create something <span className="text-blue-600">extraordinary</span> together
+                  {copy.intro.titleLine1} <span className="text-blue-600">{copy.intro.titleHighlight}</span> {copy.intro.titleLine2}
                 </h2>
                 <p className="text-lg text-slate-600">
-                  Whether you have a project in mind or just want to explore possibilities, we're ready to listen.
+                  {copy.intro.subtitle}
                 </p>
               </div>
 
@@ -76,7 +80,7 @@ const Contact = () => {
                     <Mail size={24} />
                   </div>
                   <div>
-                    <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">Email</p>
+                    <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">{copy.labels.email}</p>
                     <a href="mailto:slayo@lomediahouse.com" className="text-xl font-medium hover:text-blue-600 transition-colors">
                       layo@lomediahouse.com
                     </a>
@@ -88,7 +92,7 @@ const Contact = () => {
                     <Phone size={24} />
                   </div>
                   <div>
-                    <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">Phone</p>
+                    <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">{copy.labels.phone}</p>
                     <a href="tel:+2347011871220" className="text-xl font-medium hover:text-blue-600 transition-colors">
                       +1 (905) 922-4471
                     </a>
@@ -100,7 +104,7 @@ const Contact = () => {
                     <MapPin size={24} />
                   </div>
                   <div>
-                    <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">Office</p>
+                    <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">{copy.labels.office}</p>
                     <p className="text-lg leading-tight">
                       1551 Lycee Place<br />
                       Ottawa, K1G4B5, Canada
@@ -113,8 +117,8 @@ const Contact = () => {
                     <Clock size={24} />
                   </div>
                   <div>
-                    <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">Business Hours</p>
-                    <p className="text-lg">Monday — Friday, 9:00 AM — 6:00 PM</p>
+                    <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">{copy.labels.hours}</p>
+                    <p className="text-lg">{copy.labels.hoursValue}</p>
                   </div>
                 </div>
               </div>
@@ -125,22 +129,22 @@ const Contact = () => {
               {formStatus === 'success' ? (
                 <div className="bg-emerald-50 border border-emerald-100 rounded-3xl p-12 text-center h-full flex flex-col justify-center">
                   <CheckCircle2 size={70} className="mx-auto text-emerald-600 mb-6" />
-                  <h3 className="text-3xl font-bold text-slate-900 mb-3">Message Received!</h3>
+                  <h3 className="text-3xl font-bold text-slate-900 mb-3">{copy.success.title}</h3>
                   <p className="text-slate-600 text-lg mb-8">
-                    Thank you. Our team has been notified and will get back to you within 24 hours.
+                    {copy.success.description}
                   </p>
                   <button 
                     onClick={resetForm}
                     className="mx-auto px-10 py-4 bg-slate-900 text-white rounded-full hover:bg-blue-600 transition-colors"
                   >
-                    Send Another Message
+                    {copy.success.button}
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="bg-white border border-slate-100 shadow-xl rounded-3xl p-10 md:p-12">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Full Name *</label>
+                      <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.fullName}</label>
                       <input
                         type="text"
                         name="name"
@@ -151,7 +155,7 @@ const Contact = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">Organization</label>
+                      <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.organization}</label>
                       <input
                         type="text"
                         name="organisation"
@@ -163,7 +167,7 @@ const Contact = () => {
                   </div>
 
                   <div className="mt-6">
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Email Address *</label>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.emailAddress}</label>
                     <input
                       type="email"
                       name="email"
@@ -175,25 +179,24 @@ const Contact = () => {
                   </div>
 
                   <div className="mt-6">
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Nature of Inquiry</label>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.inquiry}</label>
                     <select
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
                       className="w-full px-5 py-4 border border-slate-200 rounded-2xl focus:border-blue-600 outline-none transition-all bg-white"
                     >
-                      <option value="">Select an option...</option>
-                      <option value="Website Design">Website Design</option>
-                      <option value="Web App Development">Web App Development</option>
-                      <option value="Mobile App Development">Mobile App Development</option>
-                      <option value="Technical Infrastructure">Technical Infrastructure</option>
-                      <option value="Consultation">General Consultation</option>
-                      <option value="Other">Other</option>
+                      <option value="">{copy.form.inquiryPlaceholder}</option>
+                      {copy.form.options.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
                   <div className="mt-6">
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Project Brief / Message *</label>
+                    <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.message}</label>
                     <textarea
                       name="message"
                       value={formData.message}
@@ -209,12 +212,12 @@ const Contact = () => {
                     disabled={formStatus === 'sending'}
                     className="mt-10 w-full bg-slate-900 hover:bg-blue-600 text-white py-5 rounded-2xl font-semibold text-lg transition-all flex items-center justify-center gap-3 disabled:opacity-70"
                   >
-                    {formStatus === 'sending' ? 'Sending Message...' : 'Send Message'}
+                    {formStatus === 'sending' ? copy.form.sending : copy.form.send}
                     <Send size={20} />
                   </button>
 
                   {formStatus === 'error' && (
-                    <p className="text-red-600 text-center mt-4">Something went wrong. Please try again.</p>
+                    <p className="text-red-600 text-center mt-4">{copy.form.error}</p>
                   )}
                 </form>
               )}

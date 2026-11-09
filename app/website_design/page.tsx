@@ -4,53 +4,26 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import PageHeader from "../components/pageHeader";
 import { Monitor, ArrowRight, Users, Zap, Award, Eye, Globe } from 'lucide-react';
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { serviceDetailsCopy } from "@/lib/i18n/copy/serviceDetails";
 
 const WebsiteDev = () => {
-  const benefits = [
-    {
-      icon: <Eye className="w-8 h-8" />,
-      title: "Visual Excellence",
-      desc: "Stunning, modern designs that instantly communicate your brand quality."
-    },
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: "User-Centered",
-      desc: "Intuitive navigation and experiences that visitors love and remember."
-    },
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: "High Performance",
-      desc: "Fast loading, SEO-optimized websites that rank well and convert."
-    },
-    {
-      icon: <Globe className="w-8 h-8" />,
-      title: "Fully Responsive",
-      desc: "Perfect experience across all devices — mobile, tablet, and desktop."
-    },
+  const { locale } = useLocale();
+  const copy = serviceDetailsCopy[locale].websiteDesign;
+
+  const benefitIcons = [
+    <Eye key="visual" className="w-8 h-8" />,
+    <Users key="user" className="w-8 h-8" />,
+    <Zap key="performance" className="w-8 h-8" />,
+    <Globe key="responsive" className="w-8 h-8" />,
   ];
 
-  const faqs = [
-    {
-      question: "What is included in professional website design?",
-      answer: "Our website design includes custom UI/UX design, responsive development, SEO optimization, fast loading performance, and content structure that supports your business goals."
-    },
-    {
-      question: "How long does it take to design and develop a website?",
-      answer: "Most professional websites take between 4 to 10 weeks, depending on the complexity, number of pages, and specific features required."
-    },
-    {
-      question: "Will my website be mobile-friendly?",
-      answer: "Yes. Every website we build is fully responsive and provides an excellent experience on smartphones, tablets, and desktops."
-    },
-    {
-      question: "Do you provide SEO optimization?",
-      answer: "Yes. We build websites with clean code, fast performance, proper structure, and on-page SEO best practices from the start."
-    },
-    {
-      question: "Can I update the website content myself?",
-      answer: "Yes. We use modern, user-friendly content management systems so you can easily update text, images, and pages without technical knowledge."
-    },
-  ];
+  const benefits = copy.benefits.map((benefit, i) => ({
+    ...benefit,
+    icon: benefitIcons[i],
+  }));
+
+  const faqs = copy.faqs;
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -72,14 +45,14 @@ const WebsiteDev = () => {
         <div className="max-w-5xl mx-auto px-6 text-center relative">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-3 rounded-full mb-8">
             <Monitor className="w-5 h-5" />
-            <span className="text-sm font-medium tracking-widest uppercase">Brand First Design</span>
+            <span className="text-sm font-medium tracking-widest uppercase">{copy.heroBadge}</span>
           </div>
           
           <h1 className="text-5xl md:text-6xl font-bold tracking-tighter leading-tight mb-6">
-            Websites that impress.<br />Experiences that convert.
+            {copy.heroTitle1}<br />{copy.heroTitle2}
           </h1>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            We design beautiful, high-performing websites that strengthen your brand and turn visitors into customers.
+            {copy.heroSubtitle}
           </p>
         </div>
       </section>
@@ -95,20 +68,18 @@ const WebsiteDev = () => {
               </div>
               
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-slate-900">
-                Beautiful Design.<br />Powerful Results.
+                {copy.mainTitle1}<br />{copy.mainTitle2}
               </h2>
               
               <p className="text-lg text-slate-600 leading-relaxed">
-                We create visually stunning and highly functional websites that clearly communicate your brand 
-                and deliver exceptional user experiences. Every detail — from layout to micro-interactions — 
-                is crafted to engage visitors and drive conversions.
+                {copy.mainBody}
               </p>
 
               <Link 
                 href="/contact"
                 className="inline-flex items-center gap-3 bg-slate-900 hover:bg-blue-600 text-white px-8 py-4 rounded-2xl font-semibold transition-all group"
               >
-                Start Your Website Project
+                {copy.mainCta}
                 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -124,8 +95,8 @@ const WebsiteDev = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 
                 <div className="absolute bottom-8 left-8 text-white">
-                  <div className="uppercase text-blue-400 text-xs tracking-widest font-medium">Modern Design</div>
-                  <div className="text-2xl font-bold mt-1">That Converts</div>
+                  <div className="uppercase text-blue-400 text-xs tracking-widest font-medium">{copy.imageEyebrow}</div>
+                  <div className="text-2xl font-bold mt-1">{copy.imageTitle}</div>
                 </div>
               </div>
             </div>
@@ -137,7 +108,7 @@ const WebsiteDev = () => {
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <h2 className="text-4xl font-bold tracking-tighter">Why Our Website Design Stands Out</h2>
+            <h2 className="text-4xl font-bold tracking-tighter">{copy.benefitsTitle}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -158,7 +129,7 @@ const WebsiteDev = () => {
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <h2 className="text-4xl font-bold tracking-tighter">Frequently Asked Questions</h2>
+            <h2 className="text-4xl font-bold tracking-tighter">{copy.faqTitle}</h2>
           </div>
 
           <div className="space-y-6">
@@ -176,16 +147,16 @@ const WebsiteDev = () => {
       <section className="py-28 bg-slate-900 text-white text-center">
         <div className="max-w-3xl mx-auto px-6">
           <h3 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6">
-            Ready for a website that stands out?
+            {copy.finalTitle}
           </h3>
           <p className="text-slate-400 text-lg mb-10">
-            Let’s create a beautiful, high-converting digital experience for your brand.
+            {copy.finalDescription}
           </p>
           <Link 
             href="/contact"
             className="inline-flex items-center gap-3 bg-white text-slate-900 px-10 py-5 rounded-full font-semibold text-lg hover:bg-blue-600 hover:text-white transition-all"
           >
-            Start Your Project
+            {copy.finalCta}
             <ArrowRight />
           </Link>
         </div>

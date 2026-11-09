@@ -1,8 +1,11 @@
 // app/blog/[slug]/page.tsx
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { cookies } from 'next/headers';
 import { ArrowLeft, Clock, Calendar, User, TrendingUp } from 'lucide-react';
 import { allBlogPosts } from '@/data/blogs';
+import { localeCookieName, toLocale } from '@/lib/i18n/config';
+import { blogCopy } from '@/lib/i18n/copy/blog';
 
 import IdeaToWebApplication from './posts/IdeaToWebApplication';
 import WebAppsVsWordPress from './posts/WebAppsVsWordPress';
@@ -61,13 +64,27 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = allBlogPosts.find(p => p.slug === slug);
 
+  const cookieStore = await cookies();
+  const locale = toLocale(cookieStore.get(localeCookieName)?.value);
+  const copy = blogCopy[locale];
+  const ui = copy.postPage;
+
   if (!post) {
-    return <div className="pt-40 text-center">Post not found</div>;
+    return <div className="pt-40 text-center">{ui.notFound}</div>;
   }
+
+  const localizedPost = {
+    ...post,
+    ...(copy.posts[post.slug] ?? blogCopy.en.posts[post.slug]),
+  };
 
   const recommended = allBlogPosts
     .filter(p => p.slug !== slug)
-    .slice(0, 3);
+    .slice(0, 3)
+    .map((item) => ({
+      ...item,
+      ...(copy.posts[item.slug] ?? blogCopy.en.posts[item.slug]),
+    }));
 
   const PostComponent = PostComponents[slug];
 
@@ -75,7 +92,7 @@ export default async function BlogPostPage({ params }: Props) {
     <div className="bg-gray-50 text-black min-h-screen pt-20">
       <div className="max-w-[90%] mx-auto px-6 py-8">
         <Link href="/blog" className="inline-flex items-center gap-2 text-gray-500 hover:text-red-600 mb-8">
-          <ArrowLeft className="w-5 h-5" /> Back to All Articles
+          <ArrowLeft className="w-5 h-5" /> {ui.back}
         </Link>
 
         <div className="grid lg:grid-cols-12 gap-12">
@@ -85,18 +102,18 @@ export default async function BlogPostPage({ params }: Props) {
             {/* Hero Image */}
             <div className="relative h-[520px] rounded-3xl overflow-hidden mb-12 shadow-2xl">
               <img
-                src={post.image}
-                alt={post.title}
+                src={localizedPost.image}
+                alt={localizedPost.title}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
 
               <div className="absolute bottom-0 left-0 p-10 text-white">
                 <div className="inline-block px-5 py-2 bg-red-600 rounded-2xl text-sm font-medium mb-4">
-                  {post.category}
+                  {localizedPost.category}
                 </div>
                 <h1 className="text-2xl md:text-5xl font-bold leading-tight tracking-tight">
-                  {post.title}
+                  {localizedPost.title}
                 </h1>
               </div>
             </div>
@@ -104,18 +121,18 @@ export default async function BlogPostPage({ params }: Props) {
             {/* Meta Info */}
             <div className="flex items-center gap-8 text-sm text-gray-500 mb-12 border-b pb-10">
               <div className="flex items-center gap-2">
-                <User className="w-4 h-4" /> {post.author}
+                <User className="w-4 h-4" /> {localizedPost.author}
               </div>
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" /> {post.date}
+                <Calendar className="w-4 h-4" /> {localizedPost.date}
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4" /> {post.readTime}
+                <Clock className="w-4 h-4" /> {localizedPost.readTime}
               </div>
             </div>
 
             {/* Dynamic Content */}
-            {PostComponent ? <PostComponent /> : <p>Content not available yet.</p>}
+            {PostComponent ? <PostComponent /> : <p>{ui.contentUnavailable}</p>}
           </div>
 
           {/* Sidebar */}
@@ -124,14 +141,14 @@ export default async function BlogPostPage({ params }: Props) {
 
               {/* Author */}
               <div className="bg-white rounded-2xl p-6 shadow-md">
-                <h3 className="font-bold mb-4">Written By</h3>
+                <h3 className="font-bold mb-4">{ui.writtenBy}</h3>
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center">
                     <User className="w-7 h-7 text-red-600" />
                   </div>
                   <div>
-                    <p className="font-semibold">{post.author}</p>
-                    <p className="text-sm text-gray-500">Web Application & Digital Strategy Team</p>
+                    <p className="font-semibold">{localizedPost.author}</p>
+                    <p className="text-sm text-gray-500">{ui.authorRole}</p>
                   </div>
                 </div>
               </div>
@@ -140,7 +157,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="bg-white rounded-2xl p-6 shadow-md">
                 <div className="flex items-center gap-2 mb-6">
                   <TrendingUp className="text-red-500" />
-                  <h3 className="font-bold">Recommended Reads</h3>
+                  <h3 className="font-bold">{ui.recommended}</h3>
                 </div>
 
                 {recommended.length > 0 ? (
@@ -164,21 +181,21 @@ export default async function BlogPostPage({ params }: Props) {
                     </Link>
                   ))
                 ) : (
-                  <p className="text-gray-500 text-sm">More articles coming soon...</p>
+                  <p className="text-gray-500 text-sm">{ui.moreComing}</p>
                 )}
               </div>
 
               {/* Newsletter */}
               <div className="bg-gray-900 text-white rounded-2xl p-8">
-                <h3 className="text-xl font-bold mb-3">Stay Updated</h3>
-                <p className="text-gray-400 text-sm mb-6">Get the latest web application and digital strategy insights.</p>
+                <h3 className="text-xl font-bold mb-3">{ui.stayUpdated}</h3>
+                <p className="text-gray-400 text-sm mb-6">{ui.newsletterDescription}</p>
                 <input
                   type="email"
-                  placeholder="Your email"
+                  placeholder={ui.emailPlaceholder}
                   className="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3 mb-4 focus:outline-none focus:border-red-500"
                 />
                 <button className="w-full bg-red-600 hover:bg-red-700 py-3.5 rounded-2xl font-medium transition">
-                  Subscribe Now
+                  {ui.subscribe}
                 </button>
               </div>
             </div>

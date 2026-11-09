@@ -2,26 +2,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-
-export const sections = [
-  { id: 'when-you-need-one', label: 'When Does a Business Need One?' },
-  { id: 'website-vs-web-app', label: 'Website vs Web Application' },
-  { id: 'what-we-build', label: 'What We Build' },
-  { id: 'nigerian-market', label: 'Building for Nigeria' },
-  { id: 'performance', label: 'Performance Is Part of the Product' },
-  { id: 'payments', label: 'Payment Integration' },
-  { id: 'integrations', label: 'Fitting Into Your Business' },
-  { id: 'why-projects-fail', label: 'Why Projects Go Wrong' },
-  { id: 'our-process', label: 'Our Development Process' },
-  { id: 'security', label: 'Security & Data Protection' },
-  { id: 'cost', label: 'Cost in Nigeria' },
-  { id: 'custom-vs-offtheshelf', label: 'Custom vs Off-the-Shelf' },
-  { id: 'choosing-company', label: 'How to Choose a Company' },
-  { id: 'what-to-expect', label: 'What to Expect' },
-  { id: 'faq', label: 'FAQ' },
-];
+import { useLocale } from '@/lib/i18n/LocaleProvider';
+import { pillarCopy, pillarSectionIds } from '@/lib/i18n/copy/pillar';
 
 export default function TableOfContents() {
+  const { locale } = useLocale();
+  const copy = pillarCopy[locale];
+  const sections = pillarSectionIds.map((id, i) => ({
+    id,
+    label: copy.toc[i],
+  }));
   const [activeId, setActiveId] = useState<string>(sections[0].id);
 
   useEffect(() => {
@@ -42,6 +32,7 @@ export default function TableOfContents() {
     });
 
     return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -50,7 +41,7 @@ export default function TableOfContents() {
       className="hidden lg:block sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2"
     >
       <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
-        On This Page
+        {locale === 'fr' ? 'Sur cette page' : 'On This Page'}
       </p>
       <ul className="space-y-1.5 text-sm border-l border-gray-200">
         {sections.map((s) => {

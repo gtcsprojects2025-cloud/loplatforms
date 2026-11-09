@@ -12,42 +12,40 @@ import {
 } from 'lucide-react';
 
 import PageHeader from '../components/pageHeader';
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { servicesCopy } from "@/lib/i18n/copy/services";
 
 const Services = () => {
-  const services = [
-    { 
-      title: "Website Design",
+  const { locale } = useLocale();
+  const copy = servicesCopy[locale];
+
+  const serviceMeta = [
+    {
       route: "/website_design",
-      icon: <Monitor className="w-10 h-10" />, 
+      icon: <Monitor className="w-10 h-10" />,
       image: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1200&q=85",
-      short: "Stunning, high-converting websites",
-      description: "We craft beautiful, fast, and user-friendly websites that strengthen your brand and drive results." 
     },
-    { 
-      title: "Web App Development",
+    {
       route: "/web_app_developement",
-      icon: <Layers className="w-10 h-10" />, 
+      icon: <Layers className="w-10 h-10" />,
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
-      short: "Powerful & scalable web applications",
-      description: "Custom web platforms built for performance, security, and seamless user experience." 
     },
-    { 
-      title: "Mobile App Development",
+    {
       route: "/mobile_app_developement",
-      icon: <Smartphone className="w-10 h-10" />, 
+      icon: <Smartphone className="w-10 h-10" />,
       image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=85",
-      short: "iOS & Android apps that users love",
-      description: "Native and cross-platform mobile apps designed for engagement and business growth." 
     },
-    { 
-      title: "Technical Infrastructure",
+    {
       route: "/IT_Infrastructure",
-      icon: <Database className="w-10 h-10" />, 
+      icon: <Database className="w-10 h-10" />,
       image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85",
-      short: "Reliable & secure foundations",
-      description: "Cloud architecture, DevOps, and robust backend systems that scale with your vision." 
-    }
+    },
   ];
+
+  const services = copy.items.map((item, i) => ({
+    ...item,
+    ...serviceMeta[i],
+  }));
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -71,14 +69,14 @@ const Services = () => {
         <div className="max-w-5xl mx-auto px-6 text-center">
           <div className="inline-flex items-center gap-2 bg-white/10 px-6 py-2.5 rounded-full mb-6">
             <Sparkles className="w-5 h-5" />
-            <span className="text-sm uppercase tracking-widest font-medium">Premium Digital Solutions</span>
+            <span className="text-sm uppercase tracking-widest font-medium">{copy.hero.badge}</span>
           </div>
           
           <h1 className="text-5xl md:text-6xl font-bold tracking-tighter leading-tight mb-6">
-            We build digital experiences<br />that actually matter
+            {copy.hero.titleLine1}<br />{copy.hero.titleLine2}
           </h1>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            From pixel-perfect websites to complex enterprise systems — we deliver modern, scalable, and high-impact solutions.
+            {copy.hero.subtitle}
           </p>
         </div>
       </section>
@@ -118,7 +116,7 @@ const Services = () => {
                     href={service.route}
                     className="inline-flex items-center gap-3 text-slate-900 font-semibold group-hover:gap-4 transition-all"
                   >
-                    Explore this service 
+                    {copy.explore} 
                     <ArrowRight className="transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -132,16 +130,12 @@ const Services = () => {
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <h2 className="text-4xl font-bold tracking-tighter mb-4">Why Organizations Choose LO Platform</h2>
-            <p className="text-slate-600 max-w-md mx-auto">We don’t just deliver code — we deliver clarity, performance, and long-term value.</p>
+            <h2 className="text-4xl font-bold tracking-tighter mb-4">{copy.why.title}</h2>
+            <p className="text-slate-600 max-w-md mx-auto">{copy.why.subtitle}</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { title: "Strategy First", desc: "Every project starts with deep understanding of your goals and users." },
-              { title: "Built to Scale", desc: "Solutions designed to grow effortlessly as your organization expands." },
-              { title: "Obsessed with Quality", desc: "Pixel-perfect design and clean, maintainable code are our standard." }
-            ].map((item, i) => (
+            {copy.why.items.map((item, i) => (
               <div key={i} className="bg-white p-8 rounded-3xl reveal">
                 <div className="text-blue-600 text-4xl font-bold mb-4">0{i+1}</div>
                 <h4 className="text-2xl font-bold mb-3">{item.title}</h4>
@@ -156,16 +150,16 @@ const Services = () => {
       <section className="py-28 bg-slate-900 text-white text-center">
         <div className="max-w-3xl mx-auto px-6">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6">
-            Ready to bring your vision to life?
+            {copy.cta.title}
           </h2>
           <p className="text-slate-400 text-lg mb-10">
-            Let’s create something exceptional together.
+            {copy.cta.description}
           </p>
           <Link 
             href="/contact"
             className="inline-flex items-center gap-4 bg-white text-slate-900 px-12 py-5 rounded-full font-semibold text-lg hover:bg-blue-600 hover:text-white transition-all"
           >
-            Start Your Project
+            {copy.cta.button}
             <ArrowRight className="w-6 h-6" />
           </Link>
         </div>

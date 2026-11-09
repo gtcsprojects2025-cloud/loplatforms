@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavBar from "./components/navBar";
 import Footer from "./components/footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
+import {
+  localeCookieName,
+  localeHtmlLang,
+  toLocale,
+} from "@/lib/i18n/config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -63,23 +70,28 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const locale = toLocale(cookieStore.get(localeCookieName)?.value);
+
   return (
     <html
-      lang="en"
+      lang={localeHtmlLang[locale]}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-black">
-        <NavBar />
-        {children}
+        <LocaleProvider initialLocale={locale}>
+          <NavBar />
+          {children}
+          <Footer />
+        </LocaleProvider>
         {process.env.NEXT_PUBLIC_GA_ID && (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         )}
-        <Footer />
       </body>
     </html>
   );

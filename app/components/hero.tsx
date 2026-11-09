@@ -4,9 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CirclePlay, Sparkles } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google"; // Import the GA event function
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { homeCopy } from "@/lib/i18n/copy/home";
 
 // Separate Hero Component
 const HeroSection = () => {
+  const { locale } = useLocale();
+  const copy = homeCopy[locale].hero;
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -40,21 +44,20 @@ const HeroSection = () => {
           <div className="fade-up">
             <div className="inline-flex items-center gap-2 bg-black/5 rounded-full px-4 py-2 mb-8 backdrop-blur-sm">
               <Sparkles className="w-4 h-4 text-blue-600" />
-              <span className="text-sm font-medium text-slate-700">Trusted by 250+ companies</span>
+              <span className="text-sm font-medium text-slate-700">{copy.badge}</span>
             </div>
             <h1 className="text-6xl md:text-5xl lg:text-7xl font-bold leading-[1.1] tracking-tighter">
-              Build the <br/>
+              {copy.titleLine1} <br/>
               <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-red-600 bg-clip-text text-transparent">
-                  Future
+                  {copy.titleHighlight}
                 </span>
               <span >
                 
-                {" "}of Digital
+                {" "}{copy.titleLine2}
               </span>
             </h1>
             <p className="text-lg text-slate-600 mt-6 max-w-lg leading-relaxed">
-              We engineer powerful digital platforms that transform ideas into impact. 
-              Your vision, our expertise — together we create something extraordinary.
+              {copy.description}
             </p>
             <div className="flex flex-wrap gap-4 mt-5">
               <button
@@ -67,19 +70,22 @@ const HeroSection = () => {
               
               className="bg-black text-white px-4 py-2 rounded-full font-semibold flex items-center gap-2 hover:gap-3 transition-all duration-300 hover:shadow-xl">
                 <Link href="/contact">
-                Start your project 
+                {copy.startProject} 
                 </Link>
               </button>
               <button className="border-2 border-slate-200 text-slate-700 px-8 py-4 rounded-full font-semibold hover:border-blue-500 transition-all duration-300">
-                Watch demo <CirclePlay className="inline w-5 h-5 ml-2" />
+                {copy.watchDemo} <CirclePlay className="inline w-5 h-5 ml-2" />
               </button>
             </div>
             
             {/* Stats row */}
             <div className="flex gap-8 mt-12 pt-8 border-t border-slate-100">
-              <div><div className="text-3xl font-bold text-slate-900">250+</div><div className="text-sm text-slate-500">Projects</div></div>
-              <div><div className="text-3xl font-bold text-slate-900">50+</div><div className="text-sm text-slate-500">Team members</div></div>
-              <div><div className="text-3xl font-bold text-slate-900">98%</div><div className="text-sm text-slate-500">Retention rate</div></div>
+              {copy.stats.map((stat) => (
+                <div key={stat.label}>
+                  <div className="text-3xl font-bold text-slate-900">{stat.value}</div>
+                  <div className="text-sm text-slate-500">{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
 

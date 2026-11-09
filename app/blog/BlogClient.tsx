@@ -5,6 +5,8 @@ import { useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Clock, Calendar, User, TrendingUp } from 'lucide-react';
 import { gsap } from 'gsap';
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { blogCopy } from "@/lib/i18n/copy/blog";
 
 type BlogPost = {
   id: number;
@@ -19,6 +21,8 @@ type BlogPost = {
 };
 
 export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
+  const { locale } = useLocale();
+  const copy = blogCopy[locale];
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,11 +33,16 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
     );
   }, []);
 
-  const featured = blogPosts[0];
-  const regularPosts = blogPosts.slice(1);
+  const localizedPosts = blogPosts.map((post) => ({
+    ...post,
+    ...(copy.posts[post.slug] ?? blogCopy.en.posts[post.slug]),
+  }));
+
+  const featured = localizedPosts[0];
+  const regularPosts = localizedPosts.slice(1);
 
   // Derive unique categories from posts
-  const categories = Array.from(new Set(blogPosts.map((p) => p.category)));
+  const categories = Array.from(new Set(localizedPosts.map((p) => p.category)));
 
   return (
     <div className="bg-gray-100 text-black min-h-screen pt-20">
@@ -50,13 +59,13 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
 
         <div className="relative z-10 max-w-[90%] mx-auto px-4 sm:px-6 text-center">
           <div className="inline-flex text-white items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-medium tracking-widest mb-4">
-            OUR BLOG
+            {copy.ui.badge}
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
-            Insights & Strategies
+            {copy.ui.title}
           </h1>
           <p className="text-gray-200 max-w-xl mx-auto">
-            Practical guides on web application development, custom software, and digital growth for Lagos businesses
+            {copy.ui.subtitle}
           </p>
         </div>
       </section>
@@ -68,7 +77,7 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
           {/* Main Content */}
           <div className="lg:col-span-8">
             <div className="mb-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Latest Articles</h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900">{copy.ui.latest}</h2>
             </div>
 
             {/* Featured Post - Hover Effect Only */}
@@ -109,7 +118,7 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
                     </div>
 
                     <div className="mt-6 inline-flex items-center gap-2 text-red-400 font-medium">
-                      Read Full Article 
+                      {copy.ui.readArticle} 
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
                     </div>
                   </div>
@@ -133,7 +142,7 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
               <div className="bg-white rounded-2xl p-6 shadow-md">
                 <div className="flex items-center gap-2 mb-6">
                   <TrendingUp className="text-red-500" />
-                  <h3 className="text-xl font-bold">Recommended Reads</h3>
+                  <h3 className="text-xl font-bold">{copy.ui.recommended}</h3>
                 </div>
                 {regularPosts.map((post) => (
                   <TrendingItem key={post.id} post={post} />
@@ -142,7 +151,7 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
 
               {/* Categories */}
               <div className="bg-white rounded-2xl p-6 shadow-md">
-                <h3 className="text-xl font-bold mb-5">Categories</h3>
+                <h3 className="text-xl font-bold mb-5">{copy.ui.categories}</h3>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((cat) => (
                     <span key={cat} className="px-4 py-2 bg-gray-100 hover:bg-red-50 hover:text-red-600 rounded-xl text-sm transition-all cursor-pointer">
@@ -154,17 +163,17 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
 
               {/* Newsletter */}
               <div className="bg-gradient-to-br from-gray-900 to-black text-white rounded-2xl p-8">
-                <h3 className="text-2xl font-bold mb-3">Never Miss an Insight</h3>
+                <h3 className="text-2xl font-bold mb-3">{copy.ui.newsletterTitle}</h3>
                 <p className="text-gray-400 mb-6 text-sm">
-                  Weekly guides on web apps, custom software & digital growth.
+                  {copy.ui.newsletterDescription}
                 </p>
                 <input
                   type="email"
-                  placeholder="Your email"
+                  placeholder={copy.ui.newsletterPlaceholder}
                   className="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3.5 mb-3 focus:outline-none focus:border-red-500"
                 />
                 <button className="w-full bg-red-600 hover:bg-red-700 py-3.5 rounded-2xl font-medium transition">
-                  Subscribe
+                  {copy.ui.subscribe}
                 </button>
               </div>
 

@@ -9,51 +9,37 @@ import {
   ArrowRight 
 } from 'lucide-react';
 import Link from "next/link";
+import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { aboutCopy } from "@/lib/i18n/copy/about";
 
 const About = () => {
-  const team = [
-    { 
-      name: "John Olumutimi", 
-      role: "Chief Operations Officer", 
-      img: "/john_2.png",
-      bio: "Strategic leader with over 15 years driving operational excellence."
-    },
-    { 
-      name: "Kennie Oyinloye", 
-      role: "Chief Technology Officer", 
-      img: "/Kennie.jpg",
-      bio: "Visionary engineer passionate about scalable and secure systems."
-    },
-    { 
-      name: "Layo Obidike", 
-      role: "Chief Executive Officer", 
-      img: "/layo.jpeg",
-      bio: "Entrepreneurial leader focused on digital transformation."
-    },
+  const { locale } = useLocale();
+  const copy = aboutCopy[locale];
+
+  const teamMeta = [
+    { name: "John Olumutimi", role: "coo" as const, img: "/john_2.png" },
+    { name: "Kennie Oyinloye", role: "cto" as const, img: "/Kennie.jpg" },
+    { name: "Layo Obidike", role: "ceo" as const, img: "/layo.jpeg" },
   ];
 
-  const values = [
-    {
-      icon: <Target className="w-8 h-8" />,
-      title: "Purpose Driven",
-      desc: "Every solution is built with clear business and impact objectives."
-    },
-    {
-      icon: <ShieldCheck className="w-8 h-8" />,
-      title: "Excellence First",
-      desc: "We maintain the highest standards in design, code, and delivery."
-    },
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: "Future Focused",
-      desc: "Building systems that scale and evolve with your growth."
-    },
-    {
-      icon: <Users className="w-8 h-8" />,
-      title: "People Centered",
-      desc: "Technology should serve people, not the other way around."
-    },
+  const team = teamMeta.map((member) => ({
+    name: member.name,
+    img: member.img,
+    role: copy.leadership.roles[member.role],
+    bio: copy.leadership.bios[member.role],
+  }));
+
+  const valueIcons = [
+    <Target key="purpose" className="w-8 h-8" />,
+    <ShieldCheck key="excellence" className="w-8 h-8" />,
+    <Zap key="future" className="w-8 h-8" />,
+    <Users key="people" className="w-8 h-8" />,
   ];
+
+  const values = copy.values.items.map((item, i) => ({
+    ...item,
+    icon: valueIcons[i],
+  }));
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -82,12 +68,12 @@ const About = () => {
             </div>
             
             <h1 className="text-5xl md:text-6xl font-bold tracking-tighter leading-[1.1] mb-6">
-              We don't just build websites.<br />
-              We engineer <span className="text-blue-500">digital futures.</span>
+              {copy.hero.titleLine1}<br />
+              {copy.hero.titleLine2} <span className="text-blue-500">{copy.hero.titleHighlight}</span>
             </h1>
             
             <p className="text-lg md:text-xl text-slate-400 max-w-lg">
-              LO Platform is a strategic technology partner helping organizations and ministries thrive in the digital age.
+              {copy.hero.subtitle}
             </p>
           </div>
         </div>
@@ -98,40 +84,25 @@ const About = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <div className="reveal">
-              <div className="uppercase text-blue-600 font-semibold tracking-widest text-sm mb-4">OUR STORY</div>
+              <div className="uppercase text-blue-600 font-semibold tracking-widest text-sm mb-4">{copy.story.eyebrow}</div>
               <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-slate-900 leading-tight mb-8">
-                Building with purpose,<br />delivering with excellence.
+                {copy.story.titleLine1}<br />{copy.story.titleLine2}
               </h2>
               <div className="space-y-6 text-[17px] text-slate-600 leading-relaxed">
-                <p>
-                  At LO Platform, we believe technology should be more than functional — it should be transformative. 
-                  We create digital systems that don't just work today, but continue to deliver value for years to come.
-                </p>
-                <p>
-                  Our team combines deep technical expertise with strategic thinking and creative excellence to 
-                  deliver solutions for forward-thinking organizations and ministries.
-                </p>
+                {copy.story.paragraphs.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
               </div>
             </div>
 
             {/* Stats Cards */}
             <div className="reveal grid grid-cols-2 gap-6">
-              <div className="bg-slate-100 rounded-3xl p-8">
-                <div className="text-5xl font-bold text-slate-900 mb-2">50+</div>
-                <p className="text-slate-600">Projects Delivered</p>
-              </div>
-              <div className="bg-slate-100 rounded-3xl p-8">
-                <div className="text-5xl font-bold text-slate-900 mb-2">1.2M+</div>
-                <p className="text-slate-600">Users Reached</p>
-              </div>
-              <div className="bg-slate-100 rounded-3xl p-8">
-                <div className="text-5xl font-bold text-slate-900 mb-2">99.9%</div>
-                <p className="text-slate-600">Uptime Average</p>
-              </div>
-              <div className="bg-slate-100 rounded-3xl p-8">
-                <div className="text-5xl font-bold text-slate-900 mb-2">4</div>
-                <p className="text-slate-600">Countries Served</p>
-              </div>
+              {copy.stats.map((stat) => (
+                <div key={stat.label} className="bg-slate-100 rounded-3xl p-8">
+                  <div className="text-5xl font-bold text-slate-900 mb-2">{stat.value}</div>
+                  <p className="text-slate-600">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -141,8 +112,8 @@ const About = () => {
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <div className="text-blue-600 font-semibold uppercase tracking-widest text-sm mb-3">OUR PRINCIPLES</div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">What drives everything we do</h2>
+            <div className="text-blue-600 font-semibold uppercase tracking-widest text-sm mb-3">{copy.values.eyebrow}</div>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">{copy.values.title}</h2>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -166,8 +137,8 @@ const About = () => {
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16 reveal">
-            <div className="text-blue-600 font-semibold uppercase tracking-widest text-sm mb-3">LEADERSHIP</div>
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">The minds behind the mission</h2>
+            <div className="text-blue-600 font-semibold uppercase tracking-widest text-sm mb-3">{copy.leadership.eyebrow}</div>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tighter">{copy.leadership.title}</h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-10">
@@ -202,17 +173,17 @@ const About = () => {
       <section className="py-24 bg-slate-900 text-white">
         <div className="max-w-4xl mx-auto text-center px-6">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-6">
-            Let's build something meaningful together
+            {copy.cta.title}
           </h2>
           <p className="text-xl text-slate-400 mb-10 max-w-md mx-auto">
-            Whether you're a growing business or a large organization, we're ready to partner with you.
+            {copy.cta.description}
           </p>
           
           <Link 
             href="/contact"
             className="inline-flex items-center gap-3 bg-white text-slate-900 px-10 py-4 rounded-full font-semibold text-lg hover:bg-blue-600 hover:text-white transition-all group"
           >
-            Start a Project
+            {copy.cta.button}
             <ArrowRight className="group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
