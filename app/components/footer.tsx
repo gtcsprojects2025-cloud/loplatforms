@@ -23,7 +23,7 @@ const Footer = () => {
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 flex items-center justify-center">
                 <Image
-                  src="/logo.png"
+                  src="/logo.webp"
                   alt="LO Platform Logo"
                   width={60}
                   height={60}
@@ -51,18 +51,18 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="lg:col-span-3">
-            <h5 className="font-semibold uppercase tracking-widest text-sm text-blue-500 mb-6">{copy.company}</h5>
+            <h3 className="font-semibold uppercase tracking-widest text-sm text-blue-500 mb-6">{copy.company}</h3>
             <ul className="space-y-4 text-slate-400">
               <li><Link href="/about" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">{copy.aboutUs}</Link></li>
               <li><Link href="/services" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">{copy.services}</Link></li>
-              <li><Link href="/portfolio" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">{copy.portfolio}</Link></li>
+              <li><Link href="/#portfolio" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">{copy.portfolio}</Link></li>
               <li><Link href="/faq" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">{copy.faq}</Link></li>
             </ul>
           </div>
 
           {/* Contact Info */}
           <div className="lg:col-span-4">
-            <h5 className="font-semibold uppercase tracking-widest text-sm text-blue-500 mb-6">{copy.getInTouch}</h5>
+            <h3 className="font-semibold uppercase tracking-widest text-sm text-blue-500 mb-6">{copy.getInTouch}</h3>
             
             <div className="space-y-6 text-slate-400">
               <div className="flex items-start gap-4">
@@ -99,7 +99,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <div className="pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} LO Platforms. {copy.rights}</p>
           <p className="text-center md:text-right">
             {copy.builtWith}

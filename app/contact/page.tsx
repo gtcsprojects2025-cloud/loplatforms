@@ -10,7 +10,6 @@ import {
   Send, 
   CheckCircle2 
 } from 'lucide-react';
-import Link from 'next/link';
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { contactCopy } from "@/lib/i18n/copy/contact";
 
@@ -144,8 +143,9 @@ const Contact = () => {
                 <form onSubmit={handleFormSubmit} className="bg-white border border-slate-100 shadow-xl rounded-3xl p-6 md:p-12">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.fullName}</label>
+                      <label htmlFor="contact-name" className="block text-sm font-medium text-slate-700 mb-2">{copy.form.fullName}</label>
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         value={formData.name}
@@ -155,8 +155,9 @@ const Contact = () => {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.organization}</label>
+                      <label htmlFor="contact-organisation" className="block text-sm font-medium text-slate-700 mb-2">{copy.form.organization}</label>
                       <input
+                        id="contact-organisation"
                         type="text"
                         name="organisation"
                         value={formData.organisation}
@@ -167,8 +168,9 @@ const Contact = () => {
                   </div>
 
                   <div className="mt-6">
-                    <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.emailAddress}</label>
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-slate-700 mb-2">{copy.form.emailAddress}</label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
                       value={formData.email}
@@ -179,8 +181,9 @@ const Contact = () => {
                   </div>
 
                   <div className="mt-6">
-                    <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.inquiry}</label>
+                    <label htmlFor="contact-subject" className="block text-sm font-medium text-slate-700 mb-2">{copy.form.inquiry}</label>
                     <select
+                      id="contact-subject"
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
@@ -196,8 +199,9 @@ const Contact = () => {
                   </div>
 
                   <div className="mt-6">
-                    <label className="block text-sm font-medium text-slate-700 mb-2">{copy.form.message}</label>
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-slate-700 mb-2">{copy.form.message}</label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       value={formData.message}
                       onChange={handleChange}

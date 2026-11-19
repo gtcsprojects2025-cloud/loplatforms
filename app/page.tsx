@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { sendGAEvent } from "@next/third-parties/google";
+import { sendGAEvent } from "@/lib/analytics";
 import {
   Monitor,
   Smartphone,
@@ -64,9 +65,9 @@ const HomePage = () => {
   }));
 
   const teamMeta = [
-    { name: "John Olumutimi", role: "coo" as const, img: "/john_2.png" },
-    { name: "Kennie Oyinloye", role: "cto" as const, img: "/Kennie.jpg" },
-    { name: "Layo Obidike", role: "ceo" as const, img: "/layo.jpeg" },
+    { name: "John Olumutimi", role: "coo" as const, img: "/john_2.webp" },
+    { name: "Kennie Oyinloye", role: "cto" as const, img: "/Kennie.webp" },
+    { name: "Layo Obidike", role: "ceo" as const, img: "/layo.webp" },
   ];
 
   const team = teamMeta.map((member) => ({
@@ -83,23 +84,6 @@ const HomePage = () => {
   ];
 
   const stats = copy.stats.map((stat, i) => ({ ...stat, icon: statIcons[i] }));
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    document.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden text-black">
@@ -224,7 +208,7 @@ const HomePage = () => {
         </section>
 
         {/* Portfolio Section */}
-        <section className="py-20 md:py-28 bg-white">
+        <section id="portfolio" className="py-20 md:py-28 bg-white">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 fade-up">
               <div>
@@ -233,7 +217,9 @@ const HomePage = () => {
                 </span>
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2">{copy.portfolio.title}</h2>
               </div>
-              <Link href="/portfolio" className="text-slate-600 font-medium hover:text-blue-600 transition-colors flex items-center gap-1">
+              {/* There is no dedicated /portfolio route yet — link to the contact page
+                  instead of a 404 so interested visitors can start a project. */}
+              <Link href="/contact" className="text-slate-600 font-medium hover:text-blue-600 transition-colors flex items-center gap-1">
                 {copy.portfolio.viewAll} <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
@@ -242,11 +228,14 @@ const HomePage = () => {
               {portfolio.map((item, i) => (
                 <div key={i} className="group fade-up cursor-pointer">
                   <div className="rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500">
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <img
+                    <div className="aspect-[4/3] overflow-hidden relative">
+                      <Image
                         src={item.img}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                         alt={item.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        quality={60}
+                        className="object-cover group-hover:scale-110 transition-transform duration-700"
                       />
                     </div>
                     <div className="p-6 bg-white">
@@ -279,11 +268,14 @@ const HomePage = () => {
             <div className="grid md:grid-cols-3 gap-12 max-w-4xl mx-auto">
               {team.map((member, i) => (
                 <div key={i} className="text-center fade-up group">
-                  <div className="w-40 h-40 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden shadow-lg group-hover:shadow-2xl group-hover:ring-blue-100 transition-all duration-500 ring-4 ring-white">
-                    <img
+                  <div className="relative w-40 h-40 md:w-48 md:h-48 mx-auto rounded-full overflow-hidden shadow-lg group-hover:shadow-2xl group-hover:ring-blue-100 transition-all duration-500 ring-4 ring-white">
+                    <Image
                       src={member.img}
-                      className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700"
                       alt={member.name}
+                      fill
+                      sizes="(max-width: 768px) 160px, 192px"
+                      quality={70}
+                      className="object-cover object-top group-hover:scale-110 transition-transform duration-700"
                     />
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 mt-5">{member.name}</h3>
@@ -332,10 +324,14 @@ const HomePage = () => {
                   <Quote className="w-10 h-10 text-blue-400 mb-4" />
                   <p className="text-lg leading-relaxed mb-6">"{testimonial.quote}"</p>
                   <div className="flex items-center gap-4">
-                    <img
+                    <Image
                       src={testimonial.img}
-                      className="w-12 h-12 rounded-full object-cover ring-2 ring-blue-500/50"
                       alt={testimonial.author}
+                      width={48}
+                      height={48}
+                      sizes="48px"
+                      quality={70}
+                      className="w-12 h-12 rounded-full object-cover ring-2 ring-blue-500/50"
                     />
                     <div>
                       <div className="font-bold text-white">{testimonial.author}</div>

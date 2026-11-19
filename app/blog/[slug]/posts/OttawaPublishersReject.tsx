@@ -2,6 +2,7 @@
 
 import { CheckCircle, Lightbulb, BookOpen, FileText } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const reasons = [
   {
@@ -128,7 +129,7 @@ export default function OttawaPublishersReject() {
     <article className="max-w-4xl mx-auto space-y-20">
       {/* Hero Section */}
       <header className="space-y-8">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-600 text-sm font-medium border border-red-100">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-700 text-sm font-medium border border-red-100">
           Publishing
         </div>
 
@@ -210,7 +211,7 @@ export default function OttawaPublishersReject() {
                   aria-hidden="true"
                   className="w-10 h-10 bg-red-100 rounded-2xl flex items-center justify-center flex-shrink-0 mt-1"
                 >
-                  <FileText className="w-5 h-5 text-red-600" />
+                  <FileText className="w-5 h-5 text-red-700" />
                 </div>
                 <h3 className="text-2xl font-semibold text-gray-900">
                   {i + 1}. {reason.title}
@@ -360,30 +361,36 @@ export default function OttawaPublishersReject() {
         </h3>
         <div className="grid md:grid-cols-2 gap-6">
           <Link href="/blog/how-to-turn-an-idea-into-a-web-application-lagos-entrepreneurs" className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <div className="h-48 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop"
+            <div className="relative h-48 overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop&q=75"
                 alt="Turn an idea into a web application"
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={60}
+                className="object-cover group-hover:scale-105 transition duration-300"
               />
             </div>
             <div className="p-6">
-              <h4 className="font-bold text-gray-900 group-hover:text-red-600 transition">
+              <h4 className="font-bold text-gray-900 group-hover:text-red-700 transition">
                 How to Turn an Idea Into a Web Application
               </h4>
               <p className="text-gray-500 text-sm mt-2">A practical roadmap for founders and small business owners in Lagos—from validating an idea to launching.</p>
             </div>
           </Link>
           <Link href="/blog/web-applications-vs-wordpress-lagos-nigeria" className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <div className="h-48 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop"
+            <div className="relative h-48 overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=600&fit=crop&q=75"
                 alt="Web applications vs WordPress"
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={60}
+                className="object-cover group-hover:scale-105 transition duration-300"
               />
             </div>
             <div className="p-6">
-              <h4 className="font-bold text-gray-900 group-hover:text-red-600 transition">
+              <h4 className="font-bold text-gray-900 group-hover:text-red-700 transition">
                 Web Applications vs WordPress
               </h4>
               <p className="text-gray-500 text-sm mt-2">Should you build with WordPress or invest in a custom web application? A decision guide for Lagos businesses.</p>

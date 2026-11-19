@@ -1,10 +1,9 @@
 // app/blog/BlogClient.tsx
 'use client';
 
-import { useRef, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Clock, Calendar, User, TrendingUp } from 'lucide-react';
-import { gsap } from 'gsap';
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { blogCopy } from "@/lib/i18n/copy/blog";
 
@@ -23,15 +22,6 @@ type BlogPost = {
 export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
   const { locale } = useLocale();
   const copy = blogCopy[locale];
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!sectionRef.current) return;
-    gsap.fromTo(sectionRef.current, 
-      { opacity: 0, y: 30 }, 
-      { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }
-    );
-  }, []);
 
   const localizedPosts = blogPosts.map((post) => ({
     ...post,
@@ -49,11 +39,15 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
       
       {/* Hero Section with Background Image */}
       <section className="relative h-[50vh] flex items-center bg-gray-900 overflow-hidden">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ 
-            backgroundImage: `url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=2070')` 
-          }} 
+        <Image
+          src="/images/blog-hero.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          quality={60}
+          loading="eager"
+          fetchPriority="high"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/70 to-black/80" />
 
@@ -85,10 +79,13 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
               <Link href={`/blog/${featured.slug}`} target='_blank' className="group block">
                 <div className="relative h-[380px] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500">
                   
-                  <img
+                  <Image
                     src={featured.image}
                     alt={featured.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    quality={60}
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
 
                   {/* Hover Overlay */}
@@ -192,10 +189,13 @@ function BlogCard({ post }: { post: BlogPost }) {
     <Link href={`/blog/${post.slug}`} className="group">
       <div className="bg-white text-black rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-1 h-full flex flex-col">
         <div className="relative h-56 overflow-hidden">
-          <img
+          <Image
             src={post.image}
             alt={post.title}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            quality={60}
+            className="object-cover group-hover:scale-110 transition-transform duration-700"
           />
           <div className="absolute top-4 left-4 px-3 py-1 text-xs font-medium bg-white/95 rounded-lg">
             {post.category}
@@ -224,8 +224,15 @@ function BlogCard({ post }: { post: BlogPost }) {
 function TrendingItem({ post }: { post: BlogPost }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group flex gap-4 mb-6 last:mb-0">
-      <div className="w-20 h-16 rounded-xl overflow-hidden flex-shrink-0">
-        <img src={post.image} alt="" className="w-full h-full object-cover group-hover:scale-105 transition" />
+      <div className="relative w-20 h-16 rounded-xl overflow-hidden flex-shrink-0">
+        <Image
+          src={post.image}
+          alt={post.title}
+          fill
+          sizes="80px"
+          quality={60}
+          className="object-cover group-hover:scale-105 transition"
+        />
       </div>
       <div>
         <h4 className="line-clamp-2 text-sm font-medium group-hover:text-red-600 transition">

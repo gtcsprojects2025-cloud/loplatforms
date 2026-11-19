@@ -1,6 +1,7 @@
 // app/blog/[slug]/page.tsx
 import { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { cookies } from 'next/headers';
 import { ArrowLeft, Clock, Calendar, User, TrendingUp } from 'lucide-react';
 import { allBlogPosts } from '@/data/blogs';
@@ -101,10 +102,15 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="lg:col-span-8">
             {/* Hero Image */}
             <div className="relative h-[520px] rounded-3xl overflow-hidden mb-12 shadow-2xl">
-              <img
+              <Image
                 src={localizedPost.image}
                 alt={localizedPost.title}
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                quality={60}
+                loading="eager"
+                fetchPriority="high"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
 
@@ -167,11 +173,16 @@ export default async function BlogPostPage({ params }: Props) {
                       href={`/blog/${item.slug}`}
                       className="group flex gap-4 mb-6 last:mb-0"
                     >
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="w-20 h-16 object-cover rounded-xl"
-                      />
+                      <div className="relative w-20 h-16 flex-shrink-0">
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          sizes="80px"
+                          quality={60}
+                          className="object-cover rounded-xl"
+                        />
+                      </div>
                       <div>
                         <p className="line-clamp-2 text-sm font-medium group-hover:text-red-600 transition">
                           {item.title}

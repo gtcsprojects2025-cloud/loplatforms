@@ -81,14 +81,18 @@ export default function HeroParticles() {
 
     const init = () => {
       const rect = host.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // 1.5 is indistinguishable from 2x for soft particles but costs ~45% fewer
+      // pixels to fill every frame.
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = rect.width;
       height = rect.height;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.round(Math.min(110, Math.max(40, (width * height) / 14000)));
+      // Link lines are O(n²) per frame, so the particle budget is kept modest:
+      // 28 on a phone, ~66 on a desktop instead of 110.
+      const count = Math.round(Math.min(72, Math.max(28, (width * height) / 20000)));
       particles = Array.from({ length: count }, () => {
         const dodger = Math.random() < 0.15;
         return {
@@ -364,9 +368,23 @@ export default function HeroParticles() {
     host.addEventListener("pointercancel", handleLeave);
     host.addEventListener("touchmove", handleTouchMove, { passive: false });
     host.addEventListener("contextmenu", handleContextMenu);
-    frame = requestAnimationFrame(loop);
+
+    // Only start painting once the browser is idle: the first frames then never
+    // compete with the LCP paint / hydration work.
+    let idleId: number | undefined;
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
+    const startLoop = () => {
+      frame = requestAnimationFrame(loop);
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(startLoop, { timeout: 1500 });
+    } else {
+      idleTimer = setTimeout(startLoop, 500);
+    }
 
     return () => {
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (idleTimer !== undefined) clearTimeout(idleTimer);
       cancelAnimationFrame(frame);
       cancelHoldTimer();
       host.removeEventListener("touchmove", handleTouchMove);

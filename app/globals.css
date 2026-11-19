@@ -9,7 +9,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-geist-mono);
 }
 
 @theme {
@@ -26,8 +25,10 @@
     to { opacity: 1; transform: none; }
   }
   @keyframes hero-in {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: none; }
+    /* Transform-only: an opacity animation here made the hero text the LCP
+       element but delayed its paint until the animation finished (~0.9s). */
+    from { transform: translateY(24px); }
+    to { transform: none; }
   }
 }
 
@@ -44,11 +45,12 @@ body {
 }
 
 @layer components {
-  /* Scroll-triggered entrance — ScrollReveal (in the root layout) adds .visible */
+  /* Scroll-triggered entrance — ScrollReveal (in the root layout) marks
+     below-the-fold elements .reveal-pending and adds .visible once they scroll
+     in. Elements already in the viewport are never hidden, otherwise their
+     first paint (and therefore LCP) waits for hydration + the observer. */
   .reveal,
   .fade-up {
-    opacity: 0;
-    transform: translateY(40px);
     transition:
       opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1),
       transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1),
@@ -56,7 +58,13 @@ body {
       border-color 0.5s,
       background-color 0.3s;
   }
-  
+
+  .reveal.reveal-pending,
+  .fade-up.reveal-pending {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
   .reveal.visible,
   .fade-up.visible,
   .reveal.active {

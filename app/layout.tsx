@@ -1,29 +1,26 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import ScrollReveal from "./components/scrollReveal";
 import "./globals.css";
 import NavBar from "./components/navBar";
 import Footer from "./components/footer";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import GoogleAnalytics from "./components/googleAnalytics";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
-import {
-  localeCookieName,
-  localeHtmlLang,
-  toLocale,
-} from "@/lib/i18n/config";
 
+// Inter is the only custom face used (Geist Mono was unused) — one less font
+// request in the critical path. next/font inlines the @font-face and preloads
+// the woff2 automatically.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
+  // Absolute base for every relative URL in metadata (canonicals, OG images).
+  // Without it Next emits <link rel="canonical" href="/blog"> which crawlers
+  // and Lighthouse treat as invalid.
+  metadataBase: new URL("https://loplatforms.com"),
   title: "LOPlatforms - Professional Web Design & Development Services",
   description:
     "LO Platform is a strategic technology partner helping organizations and ministries thrive in the digital age. We provide professional website design, web app development, mobile app development, and technical infrastructure services.",
@@ -71,21 +68,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const cookieStore = await cookies();
-  const locale = toLocale(cookieStore.get(localeCookieName)?.value);
-
   return (
-    <html
-      lang={localeHtmlLang[locale]}
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col text-black">
-        <LocaleProvider initialLocale={locale}>
+        {/* Scroll-reveal elements start hidden; without JS they must stay visible */}
+        <noscript>
+          <style>{`.reveal,.fade-up{opacity:1 !important;transform:none !important}`}</style>
+        </noscript>
+        <LocaleProvider>
           <ScrollReveal />
           <NavBar />
           {children}

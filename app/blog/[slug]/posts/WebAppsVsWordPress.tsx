@@ -2,6 +2,7 @@
 
 import { CheckCircle, Lightbulb, Globe, Layers } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const differences = [
   {
@@ -76,7 +77,7 @@ export default function WebAppsVsWordPress() {
     <article className="max-w-4xl mx-auto space-y-20">
       {/* Hero Section */}
       <header className="space-y-8">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-600 text-sm font-medium border border-red-100">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-700 text-sm font-medium border border-red-100">
           Web Development
         </div>
 
@@ -101,7 +102,7 @@ export default function WebAppsVsWordPress() {
             <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl my-6">
               <p className="text-gray-700 text-sm">
                 Not sure what counts as a web application? Start with our guide on{' '}
-                <Link href="/blog/what-is-a-web-application-different-from-a-website" className="text-red-600 hover:underline font-semibold">
+                <Link href="/blog/what-is-a-web-application-different-from-a-website" className="text-red-700 underline hover:underline font-semibold">
                   what a web application is and how it differs from a website
                 </Link>
                 .
@@ -208,7 +209,7 @@ export default function WebAppsVsWordPress() {
           </p>
           <p className="text-gray-600 text-sm mt-3">
             See how this plays out in a Lagos context with our{' '}
-            <Link href="/blog/what-is-a-web-application-different-from-a-website" className="text-red-600 hover:underline">
+            <Link href="/blog/what-is-a-web-application-different-from-a-website" className="text-red-700 underline hover:underline">
               web application vs website explainer
             </Link>
             .
@@ -239,7 +240,7 @@ export default function WebAppsVsWordPress() {
                   aria-hidden="true"
                   className="w-10 h-10 bg-red-100 rounded-2xl flex items-center justify-center flex-shrink-0 mt-1"
                 >
-                  <CheckCircle className="w-5 h-5 text-red-600" />
+                  <CheckCircle className="w-5 h-5 text-red-700" />
                 </div>
                 <h3 className="text-2xl font-semibold text-gray-900">
                   {i + 1}. {item.title}
@@ -256,7 +257,7 @@ export default function WebAppsVsWordPress() {
                   </p>
                 </div>
                 <div className="bg-red-50 border border-red-100 rounded-2xl p-5">
-                  <p className="text-xs font-semibold text-red-600 uppercase tracking-wide mb-2">
+                  <p className="text-xs font-semibold text-red-700 uppercase tracking-wide mb-2">
                     Web Application
                   </p>
                   <p className="text-gray-600 leading-relaxed text-sm">
@@ -402,7 +403,7 @@ export default function WebAppsVsWordPress() {
 
             <p className="text-gray-600 text-sm">
               If you decide to go custom, our guide on{' '}
-              <Link href="/blog/how-to-turn-an-idea-into-a-web-application-lagos-entrepreneurs" className="text-red-600 hover:underline">
+              <Link href="/blog/how-to-turn-an-idea-into-a-web-application-lagos-entrepreneurs" className="text-red-700 underline hover:underline">
                 turning an idea into a web application
               </Link>{' '}
               walks through the full process.
@@ -435,30 +436,36 @@ export default function WebAppsVsWordPress() {
         </h3>
         <div className="grid md:grid-cols-2 gap-6">
           <Link href="/blog/web-application-development-company-in-nigeria" className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <div className="h-48 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop"
+            <div className="relative h-48 overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=75"
                 alt="Web application development company in Nigeria"
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={60}
+                className="object-cover group-hover:scale-105 transition duration-300"
               />
             </div>
             <div className="p-6">
-              <h4 className="font-bold text-gray-900 group-hover:text-red-600 transition">
+              <h4 className="font-bold text-gray-900 group-hover:text-red-700 transition">
                 Web Application Development Company in Nigeria
               </h4>
               <p className="text-gray-500 text-sm mt-2">Web applications built around your business, your users, and the realities of operating in Nigeria.</p>
             </div>
           </Link>
           <Link href="/blog/how-long-does-it-take-to-develop-a-web-application" className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <div className="h-48 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop"
+            <div className="relative h-48 overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=600&fit=crop&q=75"
                 alt="Web application development timeline"
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={60}
+                className="object-cover group-hover:scale-105 transition duration-300"
               />
             </div>
             <div className="p-6">
-              <h4 className="font-bold text-gray-900 group-hover:text-red-600 transition">
+              <h4 className="font-bold text-gray-900 group-hover:text-red-700 transition">
                 How Long Does It Take to Develop a Web Application?
               </h4>
               <p className="text-gray-500 text-sm mt-2">A simple web application could take 4 to 8 weeks, while complex platforms can take 4 to 9 months or longer.</p>

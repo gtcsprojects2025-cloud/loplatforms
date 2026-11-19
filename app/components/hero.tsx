@@ -1,19 +1,18 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CirclePlay, Sparkles } from "lucide-react";
-import { sendGAEvent } from "@next/third-parties/google"; // Import the GA event function
+import { sendGAEvent } from "@/lib/analytics";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { homeCopy } from "@/lib/i18n/copy/home";
 import HeroParticles from "./heroParticles";
+import HeroShowcase from "./heroShowcase";
 
 // Separate Hero Component
 const HeroSection = () => {
   const { locale } = useLocale();
   const copy = homeCopy[locale].hero;
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
   const tiltRef = useRef<HTMLDivElement>(null);
 
   // Tilt the image toward the mouse
@@ -28,25 +27,6 @@ const HeroSection = () => {
   const handlePointerLeave = () => {
     if (tiltRef.current) tiltRef.current.style.transform = "";
   };
-
-  const rotatingImages = [
-     "https://images.unsplash.com/photo-1551434678-e076c2235a95?w=800&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1552581234-26160f608093?w=800&h=600&fit=crop",
-  "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&h=600&fit=crop"
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setCurrentImageIndex((prev) => (prev + 1) % rotatingImages.length);
-        setIsAnimating(false);
-      }, 500);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <section
@@ -63,7 +43,7 @@ const HeroSection = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left side - Text and CTA */}
-          <div className="fade-up">
+          <div className="animate-hero-in">
             <div className="inline-flex items-center gap-2 bg-black/5 rounded-full px-4 py-2 mb-8 backdrop-blur-sm">
               <Sparkles className="w-4 h-4 text-blue-600" />
               <span className="text-sm font-medium text-slate-700">{copy.badge}</span>
@@ -114,7 +94,7 @@ const HeroSection = () => {
           </div>
 
           {/* Right side - Glassy Amoeba Shape with rotating image */}
-          <div className="relative flex justify-center items-center fade-up">
+          <div className="relative flex justify-center items-center animate-hero-in [animation-delay:120ms]">
             {/* Main Amoeba Shape - Glass morphism */}
             <div
               ref={tiltRef}
@@ -159,17 +139,9 @@ const HeroSection = () => {
                   animation: "morph 8s ease-in-out infinite",
                 }}
               >
-                {/* Rotating Image inside glass */}
-                <div className="absolute inset-0">
-                  <img 
-                    src={rotatingImages[currentImageIndex]}
-                    alt="Rotating showcase"
-                    className={`w-full h-full object-cover transition-all duration-700 ease-in-out ${
-                      isAnimating ? "scale-110 opacity-0" : "scale-100 opacity-100"
-                    }`}
-                    style={{ objectPosition: "center" }}
-                  />
-                </div>
+                {/* Rotating showcase image — kept in its own component so the
+                    4s rotation never re-renders the whole hero */}
+                <HeroShowcase />
                 
                 {/* Inner gradient overlay for depth */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-blue-600/20 via-transparent to-red-600/20"></div>

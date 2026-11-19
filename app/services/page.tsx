@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
+import Image from "next/image";
 import Link from 'next/link';
 import { 
   Monitor, 
@@ -11,7 +12,6 @@ import {
   Sparkles 
 } from 'lucide-react';
 
-import PageHeader from '../components/pageHeader';
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { servicesCopy } from "@/lib/i18n/copy/services";
 
@@ -23,22 +23,23 @@ const Services = () => {
     {
       route: "/website_design",
       icon: <Monitor className="w-10 h-10" />,
-      image: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1200&q=85",
+      // Local copies: remote Unsplash URLs cost ~1.6s on a cold optimizer hit
+      image: "/images/service-website-design.webp",
     },
     {
       route: "/web_app_developement",
       icon: <Layers className="w-10 h-10" />,
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
+      image: "/images/service-web-app.webp",
     },
     {
       route: "/mobile_app_developement",
       icon: <Smartphone className="w-10 h-10" />,
-      image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=85",
+      image: "/images/service-mobile-app.webp",
     },
     {
       route: "/IT_Infrastructure",
       icon: <Database className="w-10 h-10" />,
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85",
+      image: "/images/service-infrastructure.webp",
     },
   ];
 
@@ -46,19 +47,6 @@ const Services = () => {
     ...item,
     ...serviceMeta[i],
   }));
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <>
@@ -92,10 +80,15 @@ const Services = () => {
               >
                 {/* High Quality Image */}
                 <div className="relative h-56 md:h-80 overflow-hidden">
-                  <img 
-                    src={service.image} 
+                  <Image
+                    src={service.image}
                     alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
+                    quality={60}
+                    // The first card image is the LCP element on this page
+                    priority={i === 0}
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                   
@@ -106,7 +99,7 @@ const Services = () => {
                 </div>
 
                 <div className="p-6 md:p-10">
-                  <h3 className="text-2xl font-bold text-slate-900 mb-3">{service.title}</h3>
+                  <h2 className="text-2xl font-bold text-slate-900 mb-3">{service.title}</h2>
                   <p className="text-blue-600 font-medium mb-4">{service.short}</p>
                   <p className="text-slate-600 leading-relaxed mb-8">
                     {service.description}
@@ -138,7 +131,7 @@ const Services = () => {
             {copy.why.items.map((item, i) => (
               <div key={i} className="bg-white p-8 rounded-3xl reveal">
                 <div className="text-blue-600 text-4xl font-bold mb-4">0{i+1}</div>
-                <h4 className="text-xl font-bold mb-3">{item.title}</h4>
+                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
                 <p className="text-slate-600">{item.desc}</p>
               </div>
             ))}

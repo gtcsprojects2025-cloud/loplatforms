@@ -2,6 +2,7 @@
 
 import { CheckCircle, Lightbulb, Rocket, Wallet, Wrench } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const steps = [
   {
@@ -109,7 +110,7 @@ export default function IdeaToWebApplication() {
     <article className="max-w-4xl mx-auto space-y-20">
       {/* Hero Section */}
       <header className="space-y-8">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-600 text-sm font-medium border border-red-100">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-700 text-sm font-medium border border-red-100">
           Web Development
         </div>
 
@@ -134,7 +135,7 @@ export default function IdeaToWebApplication() {
             <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl my-6">
               <p className="text-gray-700 text-sm">
                 If you are still deciding what kind of platform you need, read our guide on{' '}
-                <Link href="/blog/what-is-a-web-application-different-from-a-website" className="text-red-600 hover:underline font-semibold">
+                <Link href="/blog/what-is-a-web-application-different-from-a-website" className="text-red-700 underline hover:underline font-semibold">
                   what a web application is and how it differs from a website
                 </Link>{' '}
                 first.
@@ -165,7 +166,7 @@ export default function IdeaToWebApplication() {
 
             <p className="text-gray-600 text-sm mt-3">
               Building for Lagos means thinking about unreliable power, data costs, inconsistent connections, and local payment methods.{' '}
-              <Link href="/blog/web-application-development-company-in-nigeria" className="text-red-600 hover:underline">
+              <Link href="/blog/web-application-development-company-in-nigeria" className="text-red-700 underline hover:underline">
                 Working with a Nigerian development company
               </Link>{' '}
               helps you account for these realities from the start.
@@ -215,7 +216,7 @@ export default function IdeaToWebApplication() {
               className="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm hover:shadow-md transition-all duration-300"
             >
               <div className="w-12 h-12 rounded-2xl bg-red-100 flex items-center justify-center mb-5">
-                <CheckCircle className="w-6 h-6 text-red-600" />
+                <CheckCircle className="w-6 h-6 text-red-700" />
               </div>
 
               <h3 className="text-xl font-semibold text-gray-900 mb-3">
@@ -235,7 +236,7 @@ export default function IdeaToWebApplication() {
           </p>
           <p className="text-gray-600 text-sm mt-3">
             See how we approach{' '}
-            <Link href="/blog/web-application-development-company-in-nigeria" className="text-red-600 hover:underline">
+            <Link href="/blog/web-application-development-company-in-nigeria" className="text-red-700 underline hover:underline">
               security and data protection in web application projects
             </Link>{' '}
             in Nigeria.
@@ -265,7 +266,7 @@ export default function IdeaToWebApplication() {
                 aria-hidden="true"
                 className="w-10 h-10 bg-red-100 rounded-2xl flex items-center justify-center flex-shrink-0 mt-1"
               >
-                <CheckCircle className="w-5 h-5 text-red-600" />
+                <CheckCircle className="w-5 h-5 text-red-700" />
               </div>
 
               <div className="space-y-4">
@@ -304,7 +305,7 @@ export default function IdeaToWebApplication() {
         <div className="bg-amber-50 border border-amber-100 rounded-3xl p-8">
           <p className="text-gray-700">
             The timeline for building all of this depends heavily on scope. Read our breakdown of{' '}
-            <Link href="/blog/how-long-does-it-take-to-develop-a-web-application" className="text-red-600 hover:underline font-semibold">
+            <Link href="/blog/how-long-does-it-take-to-develop-a-web-application" className="text-red-700 underline hover:underline font-semibold">
               how long it takes to develop a web application
             </Link>{' '}
             before you commit to a launch date.
@@ -330,7 +331,7 @@ export default function IdeaToWebApplication() {
 
             <p className="text-gray-600 text-sm">
               If you are still weighing up platforms, compare{' '}
-              <Link href="/blog/web-applications-vs-wordpress-lagos-nigeria" className="text-red-600 hover:underline">
+              <Link href="/blog/web-applications-vs-wordpress-lagos-nigeria" className="text-red-700 underline hover:underline">
                 web applications against WordPress
               </Link>{' '}
               before you decide.
@@ -363,30 +364,36 @@ export default function IdeaToWebApplication() {
         </h3>
         <div className="grid md:grid-cols-2 gap-6">
           <Link href="/blog/what-is-a-web-application-different-from-a-website" className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <div className="h-48 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&h=400&fit=crop"
+            <div className="relative h-48 overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&h=600&fit=crop&q=75"
                 alt="Web application vs website"
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={60}
+                className="object-cover group-hover:scale-105 transition duration-300"
               />
             </div>
             <div className="p-6">
-              <h4 className="font-bold text-gray-900 group-hover:text-red-600 transition">
+              <h4 className="font-bold text-gray-900 group-hover:text-red-700 transition">
                 What Is a Web Application and How Is It Different from a Website?
               </h4>
               <p className="text-gray-500 text-sm mt-2">A website mainly helps people find information. A web application helps people do something.</p>
             </div>
           </Link>
           <Link href="/blog/how-long-does-it-take-to-develop-a-web-application" className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <div className="h-48 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop"
+            <div className="relative h-48 overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=600&fit=crop&q=75"
                 alt="Web application development timeline"
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={60}
+                className="object-cover group-hover:scale-105 transition duration-300"
               />
             </div>
             <div className="p-6">
-              <h4 className="font-bold text-gray-900 group-hover:text-red-600 transition">
+              <h4 className="font-bold text-gray-900 group-hover:text-red-700 transition">
                 How Long Does It Take to Develop a Web Application?
               </h4>
               <p className="text-gray-500 text-sm mt-2">A simple web application could take 4 to 8 weeks, while complex platforms can take 4 to 9 months or longer.</p>

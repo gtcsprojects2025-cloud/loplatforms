@@ -2,6 +2,7 @@
 
 import { CheckCircle, Lightbulb, Clock, Users, TestTube, Server, Layers, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const timelineEstimates = [
   {
@@ -147,7 +148,7 @@ export default function HowLongToDevelopWebApp() {
     <article className="max-w-4xl mx-auto space-y-20">
       {/* Hero Section */}
       <header className="space-y-8">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-600 text-sm font-medium border border-red-100">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-50 text-red-700 text-sm font-medium border border-red-100">
           Web Development
         </div>
 
@@ -172,7 +173,7 @@ export default function HowLongToDevelopWebApp() {
             <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-xl my-6">
               <p className="text-gray-700 text-sm">
                 If you are still defining what you need, start with our guide on{' '}
-                <Link href="/blog/how-to-turn-an-idea-into-a-web-application-lagos-entrepreneurs" className="text-red-600 hover:underline font-semibold">
+                <Link href="/blog/how-to-turn-an-idea-into-a-web-application-lagos-entrepreneurs" className="text-red-700 underline hover:underline font-semibold">
                   how to turn an idea into a web application
                 </Link>
                 .
@@ -261,7 +262,7 @@ export default function HowLongToDevelopWebApp() {
           </ul>
           <p className="text-gray-600 text-sm mt-4">
             These applications require considerably more planning and development than a basic business website. For a full comparison, read{' '}
-            <Link href="/blog/what-is-a-web-application-different-from-a-website" className="text-red-600 hover:underline">
+            <Link href="/blog/what-is-a-web-application-different-from-a-website" className="text-red-700 underline hover:underline">
               what a web application is and how it differs from a website
             </Link>
             .
@@ -293,7 +294,7 @@ export default function HowLongToDevelopWebApp() {
                   aria-hidden="true"
                   className="w-10 h-10 bg-red-100 rounded-2xl flex items-center justify-center flex-shrink-0 mt-1"
                 >
-                  <Icon className="w-5 h-5 text-red-600" />
+                  <Icon className="w-5 h-5 text-red-700" />
                 </div>
 
                 <div className="space-y-4">
@@ -326,7 +327,7 @@ export default function HowLongToDevelopWebApp() {
         <div className="bg-amber-50 border border-amber-100 rounded-3xl p-8">
           <p className="text-gray-700">
             If your application handles payments, you may also want to read how we think about{' '}
-            <Link href="/blog/web-application-development-company-in-nigeria" className="text-red-600 hover:underline font-semibold">
+            <Link href="/blog/web-application-development-company-in-nigeria" className="text-red-700 underline hover:underline font-semibold">
               payment integration and real-world failure states
             </Link>{' '}
             in Nigerian web applications.
@@ -415,11 +416,11 @@ export default function HowLongToDevelopWebApp() {
 
             <p className="text-gray-600 text-sm">
               If you want to understand what shapes the scope in the first place, read{' '}
-              <Link href="/blog/web-applications-vs-wordpress-lagos-nigeria" className="text-red-600 hover:underline">
+              <Link href="/blog/web-applications-vs-wordpress-lagos-nigeria" className="text-red-700 underline hover:underline">
                 web applications vs WordPress
               </Link>{' '}
               or{' '}
-              <Link href="/blog/web-application-development-company-in-nigeria" className="text-red-600 hover:underline">
+              <Link href="/blog/web-application-development-company-in-nigeria" className="text-red-700 underline hover:underline">
                 what to expect from a Nigerian development company
               </Link>
               .
@@ -452,30 +453,36 @@ export default function HowLongToDevelopWebApp() {
         </h3>
         <div className="grid md:grid-cols-2 gap-6">
           <Link href="/blog/how-to-turn-an-idea-into-a-web-application-lagos-entrepreneurs" className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <div className="h-48 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop"
+            <div className="relative h-48 overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop&q=75"
                 alt="Turn an idea into a web application"
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={60}
+                className="object-cover group-hover:scale-105 transition duration-300"
               />
             </div>
             <div className="p-6">
-              <h4 className="font-bold text-gray-900 group-hover:text-red-600 transition">
+              <h4 className="font-bold text-gray-900 group-hover:text-red-700 transition">
                 How to Turn an Idea Into a Web Application
               </h4>
               <p className="text-gray-500 text-sm mt-2">A practical roadmap for founders and small business owners in Lagos—from validating an idea to launching.</p>
             </div>
           </Link>
           <Link href="/blog/web-application-development-company-in-nigeria" className="group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition">
-            <div className="h-48 overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop"
+            <div className="relative h-48 overflow-hidden">
+              <Image
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=75"
                 alt="Web application development company in Nigeria"
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                quality={60}
+                className="object-cover group-hover:scale-105 transition duration-300"
               />
             </div>
             <div className="p-6">
-              <h4 className="font-bold text-gray-900 group-hover:text-red-600 transition">
+              <h4 className="font-bold text-gray-900 group-hover:text-red-700 transition">
                 Web Application Development Company in Nigeria
               </h4>
               <p className="text-gray-500 text-sm mt-2">Web applications built around your business, your users, and the realities of operating in Nigeria.</p>

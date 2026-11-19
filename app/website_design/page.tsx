@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "../components/pageHeader";
 import { Monitor, ArrowRight, Users, Zap, Award, Eye, Globe } from 'lucide-react';
@@ -24,17 +25,6 @@ const WebsiteDev = () => {
   }));
 
   const faqs = copy.faqs;
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <>
@@ -87,10 +77,15 @@ const WebsiteDev = () => {
             {/* High-Quality Image */}
             <div className="reveal">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[16/10]">
-                <img 
-                  src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=85" 
+                <Image
+                  src="/images/website-design-hero.webp"
                   alt="Professional Website Design"
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  quality={60}
+                  // Hero image: this is the page's LCP element, so load it eagerly
+                  priority
+                  className="object-cover hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 
@@ -135,7 +130,7 @@ const WebsiteDev = () => {
           <div className="space-y-6">
             {faqs.map((faq, i) => (
               <div key={i} className="border border-slate-100 rounded-3xl p-6 md:p-8 hover:border-blue-200 hover:shadow-lg transition-colors reveal">
-                <h4 className="font-semibold text-lg text-slate-900 mb-3">{faq.question}</h4>
+                <h3 className="font-semibold text-lg text-slate-900 mb-3">{faq.question}</h3>
                 <p className="text-slate-600 leading-relaxed">{faq.answer}</p>
               </div>
             ))}

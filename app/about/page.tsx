@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
+import Image from "next/image";
 import { 
   Target, 
   ShieldCheck, 
@@ -17,9 +18,9 @@ const About = () => {
   const copy = aboutCopy[locale];
 
   const teamMeta = [
-    { name: "John Olumutimi", role: "coo" as const, img: "/john_2.png" },
-    { name: "Kennie Oyinloye", role: "cto" as const, img: "/Kennie.jpg" },
-    { name: "Layo Obidike", role: "ceo" as const, img: "/layo.jpeg" },
+    { name: "John Olumutimi", role: "coo" as const, img: "/john_2.webp" },
+    { name: "Kennie Oyinloye", role: "cto" as const, img: "/Kennie.webp" },
+    { name: "Layo Obidike", role: "ceo" as const, img: "/layo.webp" },
   ];
 
   const team = teamMeta.map((member) => ({
@@ -40,19 +41,6 @@ const About = () => {
     ...item,
     icon: valueIcons[i],
   }));
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <>
@@ -151,16 +139,19 @@ const About = () => {
                 className="group reveal bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-700"
               >
                 {/* Improved Image Container */}
-                <div className="h-80 bg-slate-200 overflow-hidden">
-                  <img 
-                    src={member.img} 
+                <div className="relative h-80 bg-slate-200 overflow-hidden">
+                  <Image
+                    src={member.img}
                     alt={member.name}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" 
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    quality={70}
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
                 
                 <div className="p-8">
-                  <h4 className="text-xl font-bold text-slate-900">{member.name}</h4>
+                  <h3 className="text-xl font-bold text-slate-900">{member.name}</h3>
                   <p className="text-blue-600 font-medium mt-1">{member.role}</p>
                   <p className="text-slate-600 mt-5 leading-relaxed text-[15px]">
                     {member.bio}

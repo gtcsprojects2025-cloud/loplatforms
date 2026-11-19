@@ -112,7 +112,7 @@ export default function CustomWebApplicationTiming() {
 
       {/* ============ CASE STUDY ============ */}
       <section className="bg-gray-50 border border-gray-100 rounded-3xl p-8 md:p-10 space-y-6">
-        <p className="text-xs font-semibold text-red-600 uppercase tracking-wider">
+        <p className="text-xs font-semibold text-red-700 uppercase tracking-wider">
           A Story Worth Reading
         </p>
 
@@ -137,7 +137,7 @@ export default function CustomWebApplicationTiming() {
         <p className="text-gray-700 leading-relaxed">
           By the time they finally commissioned a custom dispatch and routing
           platform, they had already lost an estimated{' '}
-          <strong className="text-red-600">$600,000</strong> in inefficiency
+          <strong className="text-red-700">$600,000</strong> in inefficiency
           over eighteen months.
         </p>
 
@@ -228,7 +228,7 @@ export default function CustomWebApplicationTiming() {
 
                 <div className="relative z-10 flex items-start gap-4">
                   <div className="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Icon className="w-5 h-5 text-red-600" />
+                    <Icon className="w-5 h-5 text-red-700" />
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold text-gray-900 mb-3 leading-snug pr-12">
@@ -294,7 +294,7 @@ export default function CustomWebApplicationTiming() {
         <div className="bg-red-50 border border-red-100 rounded-3xl p-8 space-y-5">
           <div className="flex items-start gap-4">
             <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center flex-shrink-0">
-              <XCircle className="w-5 h-5 text-red-600" />
+              <XCircle className="w-5 h-5 text-red-700" />
             </div>
             <p className="text-gray-800 leading-relaxed pt-2">
               <strong>Most early-stage businesses should not build custom software.</strong>
@@ -434,7 +434,7 @@ export default function CustomWebApplicationTiming() {
         </p>
 
         <div className="bg-gradient-to-br from-red-50 to-rose-50 border border-red-100 rounded-3xl p-8 space-y-6">
-          <p className="text-sm font-semibold text-red-600 uppercase tracking-wider">
+          <p className="text-sm font-semibold text-red-700 uppercase tracking-wider">
             It&apos;s this
           </p>
 

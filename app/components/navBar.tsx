@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { sendGAEvent } from "@next/third-parties/google"; // Import the GA event function
 import LanguageSelector from "./languageSelector";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { commonCopy } from "@/lib/i18n/copy/common";
@@ -19,8 +18,18 @@ export default function NavBar() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    // Only re-render when the threshold is actually crossed, and listen passively
+    // so the scroll handler never blocks the compositor.
+    let compressed = false;
+    const handleScroll = () => {
+      const next = window.scrollY > 20;
+      if (next !== compressed) {
+        compressed = next;
+        setScrolled(next);
+      }
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -58,10 +67,11 @@ export default function NavBar() {
           <Link href="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 flex items-center justify-center">
               <Image
-                src="/logo.png"
+                src="/logo.webp"
                 alt="LO Platform Logo"
                 width={48}
                 height={48}
+                loading="eager"
                 className="transition-transform group-hover:rotate-12"
               />
             </div>
