@@ -52,7 +52,8 @@ const About = () => {
           <div className="max-w-3xl animate-hero-in">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-full text-sm mb-6">
               <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-              EST. 2020
+              {/* Was hard-coded "EST. 2020", so French visitors never saw "DEPUIS 2020" */}
+              {copy.hero.badge}
             </div>
             
             <h1 className="text-3xl md:text-5xl font-bold tracking-tighter leading-[1.1] mb-6">
@@ -183,7 +184,7 @@ const About = () => {
         </div>
       </section>
 
-      </>
+    </>
   );
 };
 

@@ -68,7 +68,7 @@ export default function HeroShowcase() {
     <div className="absolute inset-0">
       <Image
         src={rotatingImages[currentImageIndex]}
-        alt="Rotating showcase"
+        alt="The LO Platforms team at work"
         fill
         sizes="(max-width: 640px) 280px, (max-width: 768px) 400px, 500px"
         quality={70}

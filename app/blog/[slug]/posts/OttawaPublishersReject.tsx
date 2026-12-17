@@ -196,7 +196,7 @@ export default function OttawaPublishersReject() {
           </h2>
 
           <p className="text-lg text-gray-600 leading-relaxed">
-            The answer is rarely as simple as "the manuscript is bad." Here are the reasons that come up again and again.
+            The answer is rarely as simple as &ldquo;the manuscript is bad.&rdquo; Here are the reasons that come up again and again.
           </p>
         </div>
 
@@ -286,7 +286,7 @@ export default function OttawaPublishersReject() {
 
           <div className="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
             <h3 className="text-xl font-semibold text-gray-900 mb-4">
-              If they say it is strong but "not the right fit"
+              If they say it is strong but &ldquo;not the right fit&rdquo;
             </h3>
             <ul className="space-y-3">
               {[

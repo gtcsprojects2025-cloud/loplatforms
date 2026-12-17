@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Locale,
@@ -17,6 +24,10 @@ type LocaleContextValue = {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
+// Fired on `window` whenever setLocale writes a new cookie, so every
+// subscriber re-reads the language straight away.
+const LOCALE_CHANGE_EVENT = "lop-locale-change";
+
 function readLocaleCookie(): Locale | null {
   if (typeof document === "undefined") return null;
 
@@ -27,6 +38,11 @@ function readLocaleCookie(): Locale | null {
   return match ? toLocale(decodeURIComponent(match.split("=")[1])) : null;
 }
 
+function subscribe(onChange: () => void) {
+  window.addEventListener(LOCALE_CHANGE_EVENT, onChange);
+  return () => window.removeEventListener(LOCALE_CHANGE_EVENT, onChange);
+}
+
 export function LocaleProvider({
   initialLocale = defaultLocale,
   children,
@@ -34,29 +50,32 @@ export function LocaleProvider({
   initialLocale?: Locale;
   children: React.ReactNode;
 }) {
-  const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const router = useRouter();
   const pathname = usePathname();
 
   // Pages are rendered statically in the default language so the CDN can cache
-  // them (cookies() in the layout used to make every route dynamic). The visitor's
-  // saved language is restored here, right after hydration.
-  useEffect(() => {
-    const stored = readLocaleCookie();
-    if (!stored) return;
+  // them. The visitor's saved language (a cookie) is the "external store":
+  //  - on the server, and during hydration, React uses getServerSnapshot
+  //    (the default language), so the HTML always matches;
+  //  - right after hydration React switches to the cookie value.
+  // This replaces the old "setState inside useEffect" approach, which React's
+  // lint rules flag because it forces an extra cascading render.
+  const locale = useSyncExternalStore(
+    subscribe,
+    () => readLocaleCookie() ?? initialLocale,
+    () => initialLocale
+  );
 
-    setLocaleState(stored);
-    document.documentElement.lang = localeHtmlLang[stored];
-  }, []);
+  // Keep <html lang> in sync for screen readers and translation tools
+  useEffect(() => {
+    document.documentElement.lang = localeHtmlLang[locale];
+  }, [locale]);
 
   const setLocale = useCallback(
     (next: Locale) => {
-      setLocaleState(next);
-
-      if (typeof document !== "undefined") {
-        document.cookie = `${localeCookieName}=${next}; path=/; max-age=31536000; SameSite=Lax`;
-        document.documentElement.lang = localeHtmlLang[next];
-      }
+      // Save for a year, then tell every subscriber to re-read it
+      document.cookie = `${localeCookieName}=${next}; path=/; max-age=31536000; SameSite=Lax`;
+      window.dispatchEvent(new Event(LOCALE_CHANGE_EVENT));
 
       // Blog article pages are still rendered on the server from the cookie,
       // so only they need a refresh to pick the new language up.

@@ -12,7 +12,7 @@ const en = {
     phone: "Phone",
     office: "Office",
     hours: "Business Hours",
-    hoursValue: "Monday — Friday, 9:00 AM — 6:00 PM",
+    hoursValue: "Monday–Friday, 9:00 AM–6:00 PM",
   },
   success: {
     title: "Message Received!",
@@ -29,7 +29,7 @@ const en = {
     message: "Project Brief / Message *",
     sending: "Sending Message...",
     send: "Send Message",
-    error: "Something went wrong. Please try again.",
+    error: "Something went wrong. Please try again, or email us directly at",
     options: [
       { value: "Website Design", label: "Website Design" },
       { value: "Web App Development", label: "Web App Development" },
@@ -44,7 +44,7 @@ const en = {
 export type ContactCopy = typeof en;
 
 const fr: ContactCopy = {
-  header: { title: "Joignez-vous à nous", subtitle: "Démarrer une conversation" },
+  header: { title: "Contactez-nous", subtitle: "Démarrer une conversation" },
   intro: {
     titleLine1: "Créons ensemble quelque chose",
     titleHighlight: "d’extraordinaire",
@@ -74,7 +74,7 @@ const fr: ContactCopy = {
     message: "Résumé du projet / Message *",
     sending: "Envoi du message...",
     send: "Envoyer le message",
-    error: "Une erreur est survenue. Veuillez réessayer.",
+    error: "Une erreur est survenue. Veuillez réessayer ou nous écrire directement à",
     options: [
       { value: "Website Design", label: "Conception de sites web" },
       { value: "Web App Development", label: "Développement d’applications web" },

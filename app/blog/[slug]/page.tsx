@@ -1,5 +1,6 @@
 // app/blog/[slug]/page.tsx
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cookies } from 'next/headers';
@@ -7,6 +8,7 @@ import { ArrowLeft, Clock, Calendar, User, TrendingUp } from 'lucide-react';
 import { allBlogPosts } from '@/data/blogs';
 import { localeCookieName, toLocale } from '@/lib/i18n/config';
 import { blogCopy } from '@/lib/i18n/copy/blog';
+import NewsletterForm from '@/app/components/newsletterForm';
 
 import IdeaToWebApplication from './posts/IdeaToWebApplication';
 import WebAppsVsWordPress from './posts/WebAppsVsWordPress';
@@ -32,10 +34,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = allBlogPosts.find(p => p.slug === slug);
 
-  if (!post) return { title: "Post Not Found | LOPublications Media" };
+  if (!post) return { title: "Post Not Found" };
 
   return {
-    title: `${post.title} | LOPublications Media`,
+    // Brand suffix "| LO Platforms" comes from the root layout's title template.
+    // (These pages used to say "| LOPublications Media" — copied from the
+    // LO Publications site.)
+    title: post.title,
     description: post.excerpt,
     keywords: [
       "web application development", "custom software Nigeria", "Lagos web development",
@@ -48,6 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: post.image }],
       locale: "en_NG",
       type: "article",
+      publishedTime: new Date(post.date).toISOString(),
+      authors: [post.author],
     },
     twitter: {
       card: "summary_large_image",
@@ -65,14 +72,14 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = allBlogPosts.find(p => p.slug === slug);
 
+  // Unknown slug → a real 404. This used to render "Post not found" with a
+  // 200 status, so Google could index broken URLs as real pages ("soft 404").
+  if (!post) notFound();
+
   const cookieStore = await cookies();
   const locale = toLocale(cookieStore.get(localeCookieName)?.value);
   const copy = blogCopy[locale];
   const ui = copy.postPage;
-
-  if (!post) {
-    return <div className="pt-40 text-center">{ui.notFound}</div>;
-  }
 
   const localizedPost = {
     ...post,
@@ -101,7 +108,7 @@ export default async function BlogPostPage({ params }: Props) {
           {/* Main Content */}
           <div className="lg:col-span-8">
             {/* Hero Image */}
-            <div className="relative h-[520px] rounded-3xl overflow-hidden mb-12 shadow-2xl">
+            <div className="relative h-[380px] md:h-[520px] rounded-3xl overflow-hidden mb-12 shadow-2xl">
               <Image
                 src={localizedPost.image}
                 alt={localizedPost.title}
@@ -114,7 +121,7 @@ export default async function BlogPostPage({ params }: Props) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
 
-              <div className="absolute bottom-0 left-0 p-10 text-white">
+              <div className="absolute bottom-0 left-0 p-6 md:p-10 text-white">
                 <div className="inline-block px-5 py-2 bg-red-600 rounded-2xl text-sm font-medium mb-4">
                   {localizedPost.category}
                 </div>
@@ -125,7 +132,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             {/* Meta Info */}
-            <div className="flex items-center gap-8 text-sm text-gray-500 mb-12 border-b pb-10">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-gray-500 mb-12 border-b pb-10">
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4" /> {localizedPost.author}
               </div>
@@ -200,14 +207,12 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="bg-gray-900 text-white rounded-2xl p-8">
                 <h3 className="text-xl font-bold mb-3">{ui.stayUpdated}</h3>
                 <p className="text-gray-400 text-sm mb-6">{ui.newsletterDescription}</p>
-                <input
-                  type="email"
+                <NewsletterForm
                   placeholder={ui.emailPlaceholder}
-                  className="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3 mb-4 focus:outline-none focus:border-red-500"
+                  buttonLabel={ui.subscribe}
+                  inputClassName="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3 mb-4 focus:outline-none focus:border-red-500"
+                  buttonClassName="w-full bg-red-600 hover:bg-red-700 py-3.5 rounded-2xl font-medium transition"
                 />
-                <button className="w-full bg-red-600 hover:bg-red-700 py-3.5 rounded-2xl font-medium transition">
-                  {ui.subscribe}
-                </button>
               </div>
             </div>
           </div>

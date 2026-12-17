@@ -35,7 +35,7 @@ const en = {
     quote:
       '"From concept to deployment, our team ensures every solution is aligned with your goals and built for long-term success."',
     quoteAuthor: "Leadership Team",
-    quoteOrg: "LO Platform",
+    quoteOrg: "LO Platforms",
   },
   services: {
     eyebrow: "What We Do",
@@ -45,7 +45,7 @@ const en = {
     items: [
       {
         title: "Website Design",
-        short: "Attractive websites that perform and bring results.",
+        short: "Attractive websites that perform and deliver results.",
         features: ["Responsive Design", "SEO Optimized", "Fast Loading"],
       },
       {
@@ -60,7 +60,7 @@ const en = {
       },
       {
         title: "Technical Infrastructure",
-        short: "Reliable technical backbone for organizations.",
+        short: "A reliable technical backbone for your organization.",
         features: ["Cloud Native", "High Security", "24/7 Monitoring"],
       },
     ],
@@ -68,7 +68,7 @@ const en = {
   portfolio: {
     eyebrow: "Case Studies",
     title: "Strategic Portfolio",
-    viewAll: "View All Works",
+    viewAll: "View All Work",
     items: [
       {
         title: "Global Ministry Portal",
@@ -91,7 +91,7 @@ const en = {
     eyebrow: "The Team",
     title: "Expert Minds. Focused Mission.",
     subtitle:
-      "Our team consists of high-level architects, security experts, and designers who share a singular vision.",
+      "Our team brings together senior architects, security experts, and designers who share a single vision.",
     cta: "Meet the Team",
     roles: {
       coo: "Chief Operations Officer",
@@ -106,7 +106,7 @@ const en = {
     items: [
       {
         quote:
-          "LO Platform didn't just build a website; they engineered a foundational system that transformed how we interact with our global community.",
+          "LO Platforms didn't just build a website; they engineered a foundational system that transformed how we interact with our global community.",
         author: "David Richardson",
         org: "Director, Global Reach Initiative",
       },
@@ -122,7 +122,7 @@ const en = {
     badge: "Let's Work Together",
     title: "Ready to transform your digital presence?",
     description:
-      "Let's create something extraordinary together. Get in touch and let's start building the future.",
+      "Let's create something extraordinary together. Get in touch, and we'll start building the future.",
     primary: "Start a Conversation",
     secondary: "View Our Work",
   },
@@ -133,8 +133,9 @@ export type HomeCopy = typeof en;
 const fr: HomeCopy = {
   hero: {
     badge: "La confiance de plus de 250 entreprises",
-    titleLine1: "Bâtissez l’",
-    titleHighlight: "Avenir",
+    // "l’" must stay attached to its noun — the hero puts a line break after titleLine1
+    titleLine1: "Bâtissez",
+    titleHighlight: "l’avenir",
     titleLine2: "du numérique",
     description:
       "Nous concevons des plateformes numériques puissantes qui transforment les idées en résultats concrets. Votre vision, notre expertise — ensemble, nous créons quelque chose d’exceptionnel.",
@@ -150,7 +151,7 @@ const fr: HomeCopy = {
   stats: [
     { label: "Systèmes déployés", value: "250+" },
     { label: "Disponibilité garantie", value: "99,9 %" },
-    { label: "Utilisateurs rejoints", value: "1,2 M" },
+    { label: "Utilisateurs atteints", value: "1,2 M" },
     { label: "Audits de sécurité", value: "100 %" },
   ],
   mission: {
@@ -167,7 +168,7 @@ const fr: HomeCopy = {
     quote:
       "« De la conception au déploiement, notre équipe veille à ce que chaque solution soit alignée sur vos objectifs et conçue pour réussir à long terme. »",
     quoteAuthor: "L’équipe de direction",
-    quoteOrg: "LO Platform",
+    quoteOrg: "LO Platforms",
   },
   services: {
     eyebrow: "Ce que nous faisons",
@@ -243,7 +244,7 @@ const fr: HomeCopy = {
     items: [
       {
         quote:
-          "LO Platform n’a pas simplement créé un site web ; ils ont conçu un système fondamental qui a transformé notre façon d’interagir avec notre communauté mondiale.",
+          "LO Platforms n’a pas simplement créé un site web ; l’équipe a conçu un système fondamental qui a transformé notre façon d’interagir avec notre communauté mondiale.",
         author: "David Richardson",
         org: "Directeur, Global Reach Initiative",
       },

@@ -1,6 +1,6 @@
 // app/blog/[slug]/posts/WebApplicationVsWebsite.tsx
 
-import { CheckCircle, Lightbulb, Globe, Layers } from 'lucide-react';
+import { Lightbulb, Globe, Layers } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -25,17 +25,6 @@ const webAppExamples = [
   'Booking systems',
   'Payroll systems',
   'Social media platforms',
-];
-
-const websiteFeatures = [
-  'Company information',
-  'Services',
-  'Product information',
-  'Blog articles',
-  'Contact details',
-  'Locations',
-  'Portfolios',
-  'Landing pages',
 ];
 
 const webAppFeatures = [
@@ -317,7 +306,7 @@ export default function WebApplicationVsWebsite() {
         <div className="grid md:grid-cols-2 gap-6">
           <div className="bg-white border border-gray-100 rounded-3xl p-8 shadow-sm">
             <h3 className="text-lg font-semibold text-gray-900 mb-3">
-              The bank's website
+              The bank&rsquo;s website
             </h3>
             <p className="text-gray-600 leading-relaxed">
               The bank may have a website where you can read about its different account types, locate branches, and learn about its services.

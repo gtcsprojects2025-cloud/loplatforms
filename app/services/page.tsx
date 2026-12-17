@@ -27,12 +27,12 @@ const Services = () => {
       image: "/images/service-website-design.webp",
     },
     {
-      route: "/web_app_developement",
+      route: "/web_app_development",
       icon: <Layers className="w-10 h-10" />,
       image: "/images/service-web-app.webp",
     },
     {
-      route: "/mobile_app_developement",
+      route: "/mobile_app_development",
       icon: <Smartphone className="w-10 h-10" />,
       image: "/images/service-mobile-app.webp",
     },

@@ -4,7 +4,8 @@ import PillarClient from './PillarClient';
 
 export const generateMetadata = (): Metadata => {
   return {
-    title: "Web Application Development Company in Nigeria | Custom Software for Lagos Businesses",
+    // "absolute" skips the "| LO Platforms" template so the title stays under ~60 characters
+    title: { absolute: "Web Application Development Company in Nigeria | LO Platforms" },
     description:
       "We build web applications around your business, your users, and the realities of operating in Nigeria. Customer portals, dashboards, SaaS platforms, marketplaces, and custom digital systems.",
     keywords: [
@@ -19,7 +20,7 @@ export const generateMetadata = (): Metadata => {
       "business dashboard development",
       "custom web application Nigeria"
     ],
-    authors: [{ name: "LOPublications" }],
+    authors: [{ name: "LO Platforms" }],
     openGraph: {
       title: "Web Application Development Company in Nigeria",
       description:

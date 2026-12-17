@@ -1,7 +1,6 @@
 // app/blog/[slug]/posts/CustomWebApplicationTiming.tsx
 
 import {
-  CheckCircle,
   AlertTriangle,
   XCircle,
   Users,
@@ -12,9 +11,7 @@ import {
   Ruler,
   Shield,
   Lightbulb,
-  Search,
 } from 'lucide-react';
-import Link from 'next/link';
 
 const symptoms = [
   {

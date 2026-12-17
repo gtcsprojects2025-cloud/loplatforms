@@ -25,12 +25,19 @@ const en = {
     services: "Services",
     portfolio: "Portfolio",
     faq: "FAQ",
-    getInTouch: "Get In Touch",
+    getInTouch: "Get in Touch",
     email: "Email",
     phone: "Phone",
     office: "Office",
     rights: "All Rights Reserved.",
     builtWith: "Built with precision • Designed for impact",
+  },
+  // Blog newsletter sign-up feedback (see app/components/newsletterForm.tsx)
+  newsletter: {
+    emailLabel: "Email address",
+    sending: "Subscribing...",
+    success: "Thanks! You're on the list.",
+    error: "Something went wrong. Please try again.",
   },
 };
 
@@ -69,6 +76,12 @@ const fr: CommonCopy = {
     office: "Bureau",
     rights: "Tous droits réservés.",
     builtWith: "Conçu avec précision • Pensé pour l’impact",
+  },
+  newsletter: {
+    emailLabel: "Adresse courriel",
+    sending: "Inscription...",
+    success: "Merci ! Vous êtes inscrit.",
+    error: "Une erreur est survenue. Veuillez réessayer.",
   },
 };
 

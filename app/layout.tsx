@@ -21,9 +21,16 @@ export const metadata: Metadata = {
   // Without it Next emits <link rel="canonical" href="/blog"> which crawlers
   // and Lighthouse treat as invalid.
   metadataBase: new URL("https://loplatforms.com"),
-  title: "LOPlatforms - Professional Web Design & Development Services",
+  title: {
+    // Used on the home page and any page that doesn't set its own title
+    default: "LO Platforms | Professional Web Design & Development Services",
+    // Each page sets a short title (e.g. "About Us"); this adds the brand to it.
+    // Previously every page shared one title, which hurts SEO and makes
+    // browser tabs indistinguishable.
+    template: "%s | LO Platforms",
+  },
   description:
-    "LO Platform is a strategic technology partner helping organizations and ministries thrive in the digital age. We provide professional website design, web app development, mobile app development, and technical infrastructure services.",
+    "LO Platforms is a strategic technology partner helping organizations and ministries thrive in the digital age. We provide professional website design, web app development, mobile app development, and technical infrastructure services.",
   keywords:
     "web design, web development, mobile app development, technical infrastructure, digital transformation, SEO optimized, responsive design",
   authors: [{ name: "LO Platforms" }],
@@ -35,9 +42,9 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "LOPlatforms - Professional Web Design & Development Services",
+    title: "LO Platforms | Professional Web Design & Development Services",
     description:
-      "LO Platform is a strategic technology partner helping organizations thrive in the digital age.",
+      "LO Platforms is a strategic technology partner helping organizations thrive in the digital age.",
     url: "https://loplatforms.com",
     siteName: "LO Platforms",
     locale: "en_US",
@@ -45,9 +52,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "LOPlatforms - Professional Web Design & Development Services",
+    title: "LO Platforms | Professional Web Design & Development Services",
     description:
-      "LO Platform is a strategic technology partner helping organizations thrive in the digital age.",
+      "LO Platforms is a strategic technology partner helping organizations thrive in the digital age.",
     creator: "@loplatforms",
   },
   robots: {
@@ -61,11 +68,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "verification_token",
-    yandex: "verification_token",
-    yahoo: "verification_token",
-  },
+  // The old placeholder tokens ("verification_token") were being published as
+  // real <meta> tags for Google, Yandex and Yahoo. Paste the real code from
+  // Google Search Console into NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to enable it.
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  }),
 };
 
 export default function RootLayout({

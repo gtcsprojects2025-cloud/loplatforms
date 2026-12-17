@@ -31,11 +31,13 @@ const HomePage = () => {
   const { locale } = useLocale();
   const copy = homeCopy[locale];
 
+  // `href` makes each card open its service page. The cards already looked
+  // clickable (pointer cursor + lift on hover) but clicking did nothing.
   const serviceMeta = [
-    { icon: <Monitor className="w-7 h-7" />, gradient: "from-blue-500 to-indigo-600" },
-    { icon: <Layers className="w-7 h-7" />, gradient: "from-purple-500 to-pink-600" },
-    { icon: <Smartphone className="w-7 h-7" />, gradient: "from-emerald-500 to-teal-600" },
-    { icon: <Database className="w-7 h-7" />, gradient: "from-rose-500 to-orange-600" },
+    { icon: <Monitor className="w-7 h-7" />, gradient: "from-blue-500 to-indigo-600", href: "/website_design" },
+    { icon: <Layers className="w-7 h-7" />, gradient: "from-purple-500 to-pink-600", href: "/web_app_development" },
+    { icon: <Smartphone className="w-7 h-7" />, gradient: "from-emerald-500 to-teal-600", href: "/mobile_app_development" },
+    { icon: <Database className="w-7 h-7" />, gradient: "from-rose-500 to-orange-600", href: "/IT_Infrastructure" },
   ];
 
   const services = copy.services.items.map((item, i) => ({
@@ -87,8 +89,6 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden text-black">
-
-      
       <main>
         <HeroSection />
 
@@ -171,9 +171,10 @@ const HomePage = () => {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {services.map((service, i) => (
-                <div
+                <Link
                   key={i}
-                  className="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 fade-up cursor-pointer"
+                  href={service.href}
+                  className="group block bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 fade-up"
                 >
                   <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center text-white mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300`}>
                     {service.icon}
@@ -187,7 +188,7 @@ const HomePage = () => {
                       </span>
                     ))}
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
 
@@ -197,7 +198,6 @@ const HomePage = () => {
               onClick={() =>
                 sendGAEvent('event', 'button_click', {
                   value: 'All Services',
-                  // any other parameters
                 })
               }
               href="/services" className="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transition-all">
@@ -226,7 +226,7 @@ const HomePage = () => {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {portfolio.map((item, i) => (
-                <div key={i} className="group fade-up cursor-pointer">
+                <div key={i} className="group fade-up">
                   <div className="rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500">
                     <div className="aspect-[4/3] overflow-hidden relative">
                       <Image
@@ -290,7 +290,6 @@ const HomePage = () => {
               onClick={() =>
                   sendGAEvent('event', 'button_click', {
                     value: 'Meet the Team',
-                    // any other parameters
                   })
                 }
                 href="/about"
@@ -322,7 +321,7 @@ const HomePage = () => {
                   className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 md:p-8 hover:bg-white/15 hover:-translate-y-2 transition-all duration-500 fade-up border border-white/10"
                 >
                   <Quote className="w-10 h-10 text-blue-400 mb-4" />
-                  <p className="text-lg leading-relaxed mb-6">"{testimonial.quote}"</p>
+                  <p className="text-lg leading-relaxed mb-6">&ldquo;{testimonial.quote}&rdquo;</p>
                   <div className="flex items-center gap-4">
                     <Image
                       src={testimonial.img}
@@ -370,8 +369,9 @@ const HomePage = () => {
               >
                 {copy.cta.primary}
               </Link>
+              {/* Pointed at /services before; the work itself is the portfolio section */}
               <Link
-                href="/services"
+                href="/#portfolio"
                 onClick={() =>
                   sendGAEvent('event', 'button_click', {
                     value: 'View Our Work',
@@ -386,7 +386,7 @@ const HomePage = () => {
         </section>
       </main>
 
-      </div>
+    </div>
   );
 };
 

@@ -62,7 +62,11 @@ const HeroSection = () => {
               {copy.description}
             </p>
             <div className="flex flex-wrap gap-4 mt-5">
-              <button
+              {/* A link styled as a button. It used to be a <button> wrapped around a
+                  <Link>: invalid HTML (nested interactive elements), and clicking the
+                  button's padding fired the analytics event without navigating. */}
+              <Link
+                href="/contact"
                 onClick={() =>
                   sendGAEvent('event', 'button_click', {
                     value: 'Start your project',
@@ -70,10 +74,8 @@ const HeroSection = () => {
                 }
                 className="bg-black text-white px-6 py-3 md:px-8 md:py-4 rounded-full font-semibold flex items-center gap-2 hover:gap-3 hover:bg-blue-600 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-blue-600/30"
               >
-                <Link href="/contact" className="flex items-center gap-2">
-                  {copy.startProject} <ArrowUpRight className="w-5 h-5" />
-                </Link>
-              </button>
+                {copy.startProject} <ArrowUpRight className="w-5 h-5" />
+              </Link>
               <Link
                 href="/services"
                 className="border-2 border-slate-200 text-slate-700 px-6 py-3 md:px-8 md:py-4 rounded-full font-semibold flex items-center hover:border-blue-500 hover:text-blue-600 hover:-translate-y-1 transition-all duration-300"
@@ -101,7 +103,7 @@ const HeroSection = () => {
               className="relative w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] md:w-[500px] md:h-[500px] transition-transform duration-300 ease-out will-change-transform"
             >
               {/* Animated blob/amoeba background */}
-              <svg className="absolute inset-0 w-full h-full animate-blob-slow" viewBox="0 0 500 500">
+              <svg className="absolute inset-0 w-full h-full animate-blob-slow" viewBox="0 0 500 500" aria-hidden="true">
                 <defs>
                   <filter id="glow">
                     <feGaussianBlur stdDeviation="8" result="coloredBlur"/>

@@ -51,7 +51,7 @@ const en = {
     eyebrow: "Section 01",
     title: "When Does a Business Need a Web Application?",
     intro:
-      "You may not need a web application because you want to add another piece of technology to your business. You may need one because your current way of working has stopped being practical.",
+      "You shouldn't build a web application just to add another piece of technology to your business. You need one when your current way of working has stopped being practical.",
     painPoints: [
       "Your staff repeatedly enter the same information into different systems.",
       "Customers have to call or message your team for information they should access themselves.",
@@ -59,7 +59,7 @@ const en = {
       "Different departments work with disconnected tools.",
       "Payments, orders, or applications require manual reconciliation.",
       "Managers lack a reliable view of what is happening across the business.",
-      "Your customers need accounts, dashboards, or personalised information.",
+      "Your customers need accounts, dashboards, or personalized information.",
       "You need approvals, notifications, or automated workflows.",
       "Your existing software forces your business to work around it.",
       "You have an idea for a digital product that could become a SaaS platform or marketplace.",
@@ -97,7 +97,7 @@ const en = {
       "Make payments",
       "Manage records",
       "Track orders",
-      "Access personalised dashboards",
+      "Access personalized dashboards",
       "Complete workflows",
     ],
     highlightLead: "A website tells people about your business. A web application lets people",
@@ -154,7 +154,7 @@ const en = {
       },
       {
         title: "SaaS Platforms",
-        desc: "If you have an idea for software multiple customers could subscribe to, we can turn the concept into a product.",
+        desc: "If you have an idea for software that multiple customers could subscribe to, we can turn the concept into a product.",
         items: [
           "User accounts",
           "Subscriptions",
@@ -248,17 +248,17 @@ const en = {
     listLead: "Depending on the project, that can involve:",
     list: [
       "Efficient front-end code",
-      "Optimised images and assets",
+      "Optimized images and assets",
       "Caching",
       "Efficient database queries",
-      "API optimisation",
+      "API optimization",
       "Sensible loading strategies",
-      "Minimising unnecessary network requests",
+      "Minimizing unnecessary network requests",
       "Appropriate infrastructure",
       "Performance monitoring",
     ],
     closingLead:
-      "The goal is not to apply every optimisation technique to every project, but to understand",
+      "The goal is not to apply every optimization technique to every project, but to understand",
     closingBold:
       "how your users access the application and where performance actually matters",
     closingEnd:
@@ -304,7 +304,7 @@ const fr: PillarCopy = {
     eyebrow: "Section 01",
     title: "Quand une entreprise a-t-elle besoin d’une application web ?",
     intro:
-      "Vous n’avez peut-être pas besoin d’une application web parce que vous souhaitez ajouter une technologie de plus à votre entreprise. Vous en avez peut-être besoin parce que votre façon actuelle de travailler n’est plus pratique.",
+      "Vous n’avez pas besoin d’une application web simplement pour ajouter une technologie de plus à votre entreprise. Vous en avez besoin lorsque votre façon actuelle de travailler n’est plus pratique.",
     painPoints: [
       "Vos employés saisissent plusieurs fois les mêmes informations dans différents systèmes.",
       "Les clients doivent appeler ou écrire à votre équipe pour obtenir des informations auxquelles ils devraient avoir accès eux-mêmes.",

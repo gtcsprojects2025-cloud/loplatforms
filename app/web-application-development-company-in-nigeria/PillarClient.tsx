@@ -6,14 +6,11 @@ import {
   CheckCircle,
   ArrowRight,
   Layers,
-  Server,
-  ShieldCheck,
   Clock,
   Users,
   LayoutDashboard,
   Wrench,
   Code2,
-  HelpCircle,
   TrendingUp,
 } from 'lucide-react';
 

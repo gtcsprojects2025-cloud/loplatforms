@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin', '/api/health'],
+      // API endpoints are not pages — keep crawlers out of them
+      disallow: ['/api/'],
     },
     sitemap: 'https://loplatforms.com/sitemap.xml',
   }

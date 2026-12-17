@@ -3,8 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import PageHeader from "../components/pageHeader";
-import { Layers, ArrowRight, Zap, ShieldCheck, Users, Award, BarChart3 } from 'lucide-react';
+import { Layers, ArrowRight, Zap, ShieldCheck, Users, BarChart3 } from 'lucide-react';
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { serviceDetailsCopy } from "@/lib/i18n/copy/serviceDetails";
 
@@ -157,7 +156,7 @@ const WebDev = () => {
         </div>
       </section>
 
-      </>
+    </>
   );
 };
 

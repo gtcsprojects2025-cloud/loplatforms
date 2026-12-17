@@ -1,4 +1,4 @@
-// lib/blogs.ts
+// data/blogs.ts — the one list of blog articles (used by /blog, every article page and the sitemap)
 
 export type BlogPost = {
   id: number;
@@ -22,7 +22,7 @@ export const allBlogPosts: BlogPost[] = [
     category: "Web Development",
     readTime: "12 min read",
     date: "June 2, 2026",
-    author: "LOPublications"
+    author: "LO Platforms"
   },
   {
     id: 2,
@@ -33,7 +33,7 @@ export const allBlogPosts: BlogPost[] = [
     category: "Web Development",
     readTime: "11 min read",
     date: "June 4, 2026",
-    author: "LOPublications"
+    author: "LO Platforms"
   },
   {
     id: 3,
@@ -44,9 +44,8 @@ export const allBlogPosts: BlogPost[] = [
     category: "Publishing",
     readTime: "13 min read",
     date: "June 6, 2026",
-    author: "LOPublications"
+    author: "LO Platforms"
   },
-
   {
     id: 4,
     title: "What Is a Web Application and How Is It Different from a Website?",
@@ -56,7 +55,7 @@ export const allBlogPosts: BlogPost[] = [
     category: "Web Development",
     readTime: "8 min read",
     date: "June 10, 2026",
-    author: "LOPublications"
+    author: "LO Platforms"
   },
   {
     id: 5,
@@ -67,9 +66,9 @@ export const allBlogPosts: BlogPost[] = [
     category: "Web Development",
     readTime: "10 min read",
     date: "June 12, 2026",
-    author: "LOPublications"
+    author: "LO Platforms"
   },
-    {
+  {
     id: 6,
     title: "When Should a Business Build a Custom Web Application?",
     slug: "when-should-a-business-build-a-custom-web-application",
@@ -78,6 +77,6 @@ export const allBlogPosts: BlogPost[] = [
     category: "Web Development",
     readTime: "9 min read",
     date: "June 14, 2026",
-    author: "LOPublications"
+    author: "LO Platforms"
   },
 ];

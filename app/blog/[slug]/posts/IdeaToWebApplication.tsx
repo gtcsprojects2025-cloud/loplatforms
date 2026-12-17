@@ -1,6 +1,6 @@
 // app/blog/[slug]/posts/IdeaToWebApplication.tsx
 
-import { CheckCircle, Lightbulb, Rocket, Wallet, Wrench } from 'lucide-react';
+import { CheckCircle, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -161,7 +161,7 @@ export default function IdeaToWebApplication() {
             </h2>
 
             <p className="text-lg text-gray-600 leading-relaxed">
-              Lagos has one of the country's strongest concentrations of technology talent, startup hubs, and internet users, and it produces a significant share of Nigeria's funded startups. As smartphone use continues to grow and more people rely on digital and mobile payments, the opportunity for useful web applications is also growing.
+              Lagos has one of the country&rsquo;s strongest concentrations of technology talent, startup hubs, and internet users, and it produces a significant share of Nigeria&rsquo;s funded startups. As smartphone use continues to grow and more people rely on digital and mobile payments, the opportunity for useful web applications is also growing.
             </p>
 
             <p className="text-gray-600 text-sm mt-3">

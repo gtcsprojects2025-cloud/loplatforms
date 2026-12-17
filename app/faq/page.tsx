@@ -39,8 +39,13 @@ const Faq = () => {
                 key={index}
                 className="bg-white border border-slate-200 rounded-2xl overflow-hidden transition-all duration-300 hover:border-blue-200"
               >
+                {/* aria-expanded / aria-controls tell screen readers whether this answer is open */}
                 <button
+                  type="button"
                   onClick={() => toggleFaq(index)}
+                  aria-expanded={openIndex === index}
+                  aria-controls={`faq-answer-${index}`}
+                  id={`faq-question-${index}`}
                   className="w-full px-5 md:px-8 py-5 md:py-6 text-left flex items-center justify-between group"
                 >
                   <div className="flex items-start gap-4">
@@ -58,6 +63,11 @@ const Faq = () => {
                 </button>
 
                 <div
+                  id={`faq-answer-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-question-${index}`}
+                  // Closed answers are hidden from screen readers
+                  aria-hidden={openIndex !== index}
                   className={`overflow-hidden transition-all duration-300 ${
                     openIndex === index ? "max-h-96 pb-8" : "max-h-0"
                   }`}
@@ -88,7 +98,7 @@ const Faq = () => {
         </div>
       </section>
 
-      </>
+    </>
   );
 };
 

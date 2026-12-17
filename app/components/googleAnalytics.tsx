@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { toGtagArguments } from "@/lib/analytics";
 
 // Milliseconds of idle time to wait before downloading gtag.js. Anything the
 // visitor clicks or types loads it immediately, so no event is lost — the delay
@@ -26,6 +27,8 @@ export default function GoogleAnalytics({ gaId }: { gaId: string }) {
   useEffect(() => {
     const w = window as GtagWindow;
     let started = false;
+    // Assigned below, once `start` exists (start clears it)
+    // eslint-disable-next-line prefer-const
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const start = () => {
@@ -38,8 +41,9 @@ export default function GoogleAnalytics({ gaId }: { gaId: string }) {
       if (timer !== undefined) clearTimeout(timer);
 
       w.dataLayer = w.dataLayer || [];
+      // Must push an `arguments` object, not an array — see lib/analytics.ts
       const gtag = (...args: unknown[]) => {
-        w.dataLayer!.push(args);
+        w.dataLayer!.push(toGtagArguments(args));
       };
       w.gtag = gtag;
 

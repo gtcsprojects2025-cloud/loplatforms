@@ -6,6 +6,13 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { commonCopy } from "@/lib/i18n/copy/common";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_LINK,
+  OFFICE_ADDRESS,
+  SITE_NAME,
+} from "@/lib/site";
 
 const SOCIALS_ENABLED = false;
 
@@ -24,7 +31,7 @@ const Footer = () => {
               <div className="w-12 h-12 flex items-center justify-center">
                 <Image
                   src="/logo.webp"
-                  alt="LO Platform Logo"
+                  alt="LO Platforms logo"
                   width={60}
                   height={60}
                   className="brightness-125"
@@ -69,8 +76,9 @@ const Footer = () => {
                 <Mail className="w-5 h-5 mt-1 text-blue-500" />
                 <div>
                   <p className="font-medium text-white">{copy.email}</p>
-                  <a href="mailto:support@loplatforms.com" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">
-                    support@loplatforms.com
+                  {/* break-all stops the long address from overflowing on small phones */}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="inline-block break-all hover:text-white hover:translate-x-1 transition-all duration-300">
+                    {CONTACT_EMAIL}
                   </a>
                 </div>
               </div>
@@ -79,8 +87,8 @@ const Footer = () => {
                 <Phone className="w-5 h-5 mt-1 text-blue-500" />
                 <div>
                   <p className="font-medium text-white">{copy.phone}</p>
-                  <a href="tel:+2347011871220" className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">
-                    +234 701 187 1220
+                  <a href={CONTACT_PHONE_LINK} className="inline-block hover:text-white hover:translate-x-1 transition-all duration-300">
+                    {CONTACT_PHONE_DISPLAY}
                   </a>
                 </div>
               </div>
@@ -89,9 +97,10 @@ const Footer = () => {
                 <MapPin className="w-5 h-5 mt-1 text-blue-500" />
                 <div>
                   <p className="font-medium text-white">{copy.office}</p>
-                  <p className="leading-tight">
-                    1551 Lycee Place, Ottawa,<br /> K1G4B5 Canada
-                  </p>
+                  <address className="not-italic leading-tight">
+                    {OFFICE_ADDRESS.street}, {OFFICE_ADDRESS.city},<br />
+                    {OFFICE_ADDRESS.postalCode}, {OFFICE_ADDRESS.country}
+                  </address>
                 </div>
               </div>
             </div>
@@ -100,7 +109,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} LO Platforms. {copy.rights}</p>
+          <p>© {new Date().getFullYear()} {SITE_NAME}. {copy.rights}</p>
           <p className="text-center md:text-right">
             {copy.builtWith}
           </p>

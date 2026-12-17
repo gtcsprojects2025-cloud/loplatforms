@@ -8,13 +8,13 @@ const en = {
   },
   explore: "Explore this service",
   why: {
-    title: "Why Organizations Choose LO Platform",
+    title: "Why Organizations Choose LO Platforms",
     subtitle:
       "We don’t just deliver code — we deliver clarity, performance, and long-term value.",
     items: [
       {
         title: "Strategy First",
-        desc: "Every project starts with deep understanding of your goals and users.",
+        desc: "Every project starts with a deep understanding of your goals and users.",
       },
       {
         title: "Built to Scale",
@@ -71,7 +71,7 @@ const fr: ServicesCopy = {
   },
   explore: "Explorer ce service",
   why: {
-    title: "Pourquoi les organisations choisissent LO Platform",
+    title: "Pourquoi les organisations choisissent LO Platforms",
     subtitle:
       "Nous ne livrons pas seulement du code — nous apportons clarté, performance et valeur à long terme.",
     items: [

@@ -4,10 +4,18 @@ const nextConfig: NextConfig = {
   // Avoid leaking framework details and shave a few bytes off every response
   poweredByHeader: false,
 
-  // /portfolio was never built; old links/bookmarks now land on the home page's
-  // portfolio section instead of a 404.
   async redirects() {
-    return [{ source: "/portfolio", destination: "/#portfolio", permanent: true }];
+    return [
+      // /portfolio was never built; old links/bookmarks now land on the home
+      // page's portfolio section instead of a 404.
+      { source: "/portfolio", destination: "/#portfolio", permanent: true },
+
+      // These two service pages used to live at misspelled URLs
+      // ("developement"). The folders were renamed; these permanent (308)
+      // redirects keep every old link, bookmark and Google ranking working.
+      { source: "/web_app_developement", destination: "/web_app_development", permanent: true },
+      { source: "/mobile_app_developement", destination: "/mobile_app_development", permanent: true },
+    ];
   },
 
   images: {

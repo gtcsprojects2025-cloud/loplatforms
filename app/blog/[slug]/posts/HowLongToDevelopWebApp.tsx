@@ -159,7 +159,7 @@ export default function HowLongToDevelopWebApp() {
 
           <div className="prose prose-lg max-w-none text-gray-600 leading-relaxed">
             <p>
-              If you are a business owner in Lagos thinking about building a web application, one of the first questions you will probably ask a developer is, <strong>"How long will it take?"</strong>
+              If you are a business owner in Lagos thinking about building a web application, one of the first questions you will probably ask a developer is, <strong>&ldquo;How long will it take?&rdquo;</strong>
             </p>
 
             <p>
@@ -228,7 +228,7 @@ export default function HowLongToDevelopWebApp() {
 
         <div className="bg-gray-50 border border-gray-100 rounded-3xl p-8">
           <p className="text-gray-700 leading-relaxed">
-            These are broad estimates rather than promises. The actual timeline will depend on the application's features, design requirements, integrations, development team, testing requirements, and how quickly decisions and feedback are provided.
+            These are broad estimates rather than promises. The actual timeline will depend on the application&rsquo;s features, design requirements, integrations, development team, testing requirements, and how quickly decisions and feedback are provided.
           </p>
         </div>
       </section>

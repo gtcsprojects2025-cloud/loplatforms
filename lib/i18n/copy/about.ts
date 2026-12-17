@@ -5,14 +5,14 @@ const en = {
     titleLine2: "We engineer",
     titleHighlight: "digital futures.",
     subtitle:
-      "LO Platform is a strategic technology partner helping organizations and ministries thrive in the digital age.",
+      "LO Platforms is a strategic technology partner helping organizations and ministries thrive in the digital age.",
   },
   story: {
     eyebrow: "OUR STORY",
     titleLine1: "Building with purpose,",
     titleLine2: "delivering with excellence.",
     paragraphs: [
-      "At LO Platform, we believe technology should be more than functional — it should be transformative. We create digital systems that don't just work today, but continue to deliver value for years to come.",
+      "At LO Platforms, we believe technology should be more than functional — it should be transformative. We create digital systems that don't just work today but continue to deliver value for years to come.",
       "Our team combines deep technical expertise with strategic thinking and creative excellence to deliver solutions for forward-thinking organizations and ministries.",
     ],
   },
@@ -27,7 +27,7 @@ const en = {
     title: "What drives everything we do",
     items: [
       {
-        title: "Purpose Driven",
+        title: "Purpose-Driven",
         desc: "Every solution is built with clear business and impact objectives.",
       },
       {
@@ -35,11 +35,11 @@ const en = {
         desc: "We maintain the highest standards in design, code, and delivery.",
       },
       {
-        title: "Future Focused",
+        title: "Future-Focused",
         desc: "Building systems that scale and evolve with your growth.",
       },
       {
-        title: "People Centered",
+        title: "People-Centered",
         desc: "Technology should serve people, not the other way around.",
       },
     ],
@@ -53,7 +53,7 @@ const en = {
       ceo: "Chief Executive Officer",
     },
     bios: {
-      coo: "Strategic leader with over 15 years driving operational excellence.",
+      coo: "Strategic leader with more than 15 years of experience driving operational excellence.",
       cto: "Visionary engineer passionate about scalable and secure systems.",
       ceo: "Entrepreneurial leader focused on digital transformation.",
     },
@@ -75,20 +75,20 @@ const fr: AboutCopy = {
     titleLine2: "Nous bâtissons",
     titleHighlight: "l’avenir numérique.",
     subtitle:
-      "LO Platform est un partenaire technologique stratégique qui aide les organisations et les ministères à prospérer à l’ère du numérique.",
+      "LO Platforms est un partenaire technologique stratégique qui aide les organisations et les ministères à prospérer à l’ère du numérique.",
   },
   story: {
     eyebrow: "NOTRE HISTOIRE",
     titleLine1: "Bâtir avec intention,",
     titleLine2: "livrer avec excellence.",
     paragraphs: [
-      "Chez LO Platform, nous croyons que la technologie doit aller au-delà de la simple fonctionnalité — elle doit être transformatrice. Nous créons des systèmes numériques qui ne se contentent pas de fonctionner aujourd’hui, mais qui continuent de générer de la valeur pendant des années.",
+      "Chez LO Platforms, nous croyons que la technologie doit aller au-delà de la simple fonctionnalité — elle doit être transformatrice. Nous créons des systèmes numériques qui ne se contentent pas de fonctionner aujourd’hui, mais qui continuent de générer de la valeur pendant des années.",
       "Notre équipe allie une expertise technique approfondie à une réflexion stratégique et à une excellence créative pour livrer des solutions aux organisations et aux ministères avant-gardistes.",
     ],
   },
   stats: [
     { value: "50+", label: "Projets livrés" },
-    { value: "1,2 M+", label: "Utilisateurs rejoints" },
+    { value: "1,2 M+", label: "Utilisateurs atteints" },
     { value: "99,9 %", label: "Disponibilité moyenne" },
     { value: "4", label: "Pays desservis" },
   ],

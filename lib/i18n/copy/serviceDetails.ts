@@ -1,5 +1,5 @@
 const websiteDesignEn = {
-  heroBadge: "Brand First Design",
+  heroBadge: "Brand-First Design",
   heroTitle1: "Websites that impress.",
   heroTitle2: "Experiences that convert.",
   heroSubtitle:
@@ -23,7 +23,7 @@ const websiteDesignEn = {
     },
     {
       title: "High Performance",
-      desc: "Fast loading, SEO-optimized websites that rank well and convert.",
+      desc: "Fast-loading, SEO-optimized websites that rank well and convert.",
     },
     {
       title: "Fully Responsive",
@@ -40,7 +40,7 @@ const websiteDesignEn = {
     {
       question: "How long does it take to design and develop a website?",
       answer:
-        "Most professional websites take between 4 to 10 weeks, depending on the complexity, number of pages, and specific features required.",
+        "Most professional websites take between 4 and 10 weeks, depending on the complexity, the number of pages, and the specific features required.",
     },
     {
       question: "Will my website be mobile-friendly?",
@@ -108,7 +108,7 @@ const webAppEn: ServiceDetailCopy = {
     {
       question: "How long does it take to build a web application?",
       answer:
-        "Most web applications take between 8 to 16 weeks, depending on complexity, features, integrations, and design requirements.",
+        "Most web applications take between 8 and 16 weeks, depending on complexity, features, integrations, and design requirements.",
     },
     {
       question: "Are your web apps mobile-friendly?",
@@ -174,7 +174,7 @@ const mobileAppEn: ServiceDetailCopy = {
     {
       question: "How long does it take to develop a mobile app?",
       answer:
-        "Timelines typically range from 8 to 20 weeks depending on complexity, features, and design requirements.",
+        "Timelines typically range from 8 to 20 weeks, depending on complexity, features, and design requirements.",
     },
     {
       question: "Do you provide both design and development?",
@@ -221,14 +221,14 @@ const infrastructureEn: ServiceDetailCopy = {
       desc: "Modern, scalable infrastructure designed for today's cloud-first world.",
     },
     {
-      title: "Future Proof",
+      title: "Future-Proof",
       desc: "Built to grow effortlessly as your organization expands.",
     },
   ],
   faqTitle: "Frequently Asked Questions",
   faqs: [
     {
-      question: "What is LO Platform Technical Infrastructure?",
+      question: "What is LO Platforms Technical Infrastructure?",
       answer:
         "A structured, secure, and scalable technology foundation that supports communication, data management, automation, and long-term growth.",
     },
@@ -487,7 +487,7 @@ const fr: typeof en = {
     faqTitle: "Questions fréquentes",
     faqs: [
       {
-        question: "Qu’est-ce que l’infrastructure technique de LO Platform ?",
+        question: "Qu’est-ce que l’infrastructure technique de LO Platforms ?",
         answer:
           "Une fondation technologique structurée, sécurisée et évolutive qui soutient la communication, la gestion des données, l’automatisation et la croissance à long terme.",
       },

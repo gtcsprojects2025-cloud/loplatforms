@@ -1,23 +1,14 @@
 // app/blog/BlogClient.tsx
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Clock, Calendar, User, TrendingUp } from 'lucide-react';
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { blogCopy } from "@/lib/i18n/copy/blog";
-
-type BlogPost = {
-  id: number;
-  title: string;
-  slug: string;
-  excerpt: string;
-  image: string;
-  category: string;
-  readTime: string;
-  date: string;
-  author: string;
-};
+import type { BlogPost } from "@/data/blogs";
+import NewsletterForm from "@/app/components/newsletterForm";
 
 export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
   const { locale } = useLocale();
@@ -33,6 +24,13 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
 
   // Derive unique categories from posts
   const categories = Array.from(new Set(localizedPosts.map((p) => p.category)));
+
+  // Category chips used to look clickable (pointer cursor, hover colour) but did
+  // nothing. They now filter the list; clicking the active chip clears it.
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const filteredPosts = activeCategory
+    ? localizedPosts.filter((p) => p.category === activeCategory)
+    : null;
 
   return (
     <div className="bg-gray-100 text-black min-h-screen pt-20">
@@ -74,9 +72,12 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900">{copy.ui.latest}</h2>
             </div>
 
-            {/* Featured Post - Hover Effect Only */}
+            {/* Featured Post — hidden while a category filter is active.
+                (It used to open in a new tab via target="_blank"; internal
+                links should stay in the same tab.) */}
+            {!filteredPosts && (
             <div className="mb-12">
-              <Link href={`/blog/${featured.slug}`} target='_blank' className="group block">
+              <Link href={`/blog/${featured.slug}`} className="group block">
                 <div className="relative h-[380px] rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500">
                   
                   <Image
@@ -89,7 +90,7 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
                   />
 
                   {/* Hover Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent md:opacity-0 group-hover:opacity-100 transition-all duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent md:opacity-70 group-hover:opacity-100 transition-all duration-500" />
 
                   {/* Category Tag */}
                   <div className="absolute top-6 left-6 px-4 py-2 bg-white/95 text-sm font-medium rounded-2xl z-10">
@@ -122,10 +123,11 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
                 </div>
               </Link>
             </div>
+            )}
 
-            {/* Regular Posts Grid */}
+            {/* Regular Posts Grid (or every post in the chosen category) */}
             <div className="grid md:grid-cols-2 gap-8">
-              {regularPosts.map((post) => (
+              {(filteredPosts ?? regularPosts).map((post) => (
                 <BlogCard key={post.id} post={post} />
               ))}
             </div>
@@ -150,11 +152,24 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
               <div className="bg-white rounded-2xl p-6 shadow-md">
                 <h3 className="text-xl font-bold mb-5">{copy.ui.categories}</h3>
                 <div className="flex flex-wrap gap-2">
-                  {categories.map((cat) => (
-                    <span key={cat} className="px-4 py-2 bg-gray-100 hover:bg-red-50 hover:text-red-600 rounded-xl text-sm transition-all cursor-pointer">
-                      {cat}
-                    </span>
-                  ))}
+                  {categories.map((cat) => {
+                    const isActive = activeCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        aria-pressed={isActive}
+                        onClick={() => setActiveCategory(isActive ? null : cat)}
+                        className={`px-4 py-2 rounded-xl text-sm transition-all ${
+                          isActive
+                            ? "bg-red-600 text-white"
+                            : "bg-gray-100 hover:bg-red-50 hover:text-red-600"
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -164,14 +179,12 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
                 <p className="text-gray-400 mb-6 text-sm">
                   {copy.ui.newsletterDescription}
                 </p>
-                <input
-                  type="email"
+                <NewsletterForm
                   placeholder={copy.ui.newsletterPlaceholder}
-                  className="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3.5 mb-3 focus:outline-none focus:border-red-500"
+                  buttonLabel={copy.ui.subscribe}
+                  inputClassName="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3.5 mb-3 focus:outline-none focus:border-red-500"
+                  buttonClassName="w-full bg-red-600 hover:bg-red-700 py-3.5 rounded-2xl font-medium transition"
                 />
-                <button className="w-full bg-red-600 hover:bg-red-700 py-3.5 rounded-2xl font-medium transition">
-                  {copy.ui.subscribe}
-                </button>
               </div>
 
             </div>

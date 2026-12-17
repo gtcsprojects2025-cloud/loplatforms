@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LO Platforms — loplatforms.com
 
-## Getting Started
+Marketing website for **LO Platforms**: website design, web app development,
+mobile app development and technical infrastructure.
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, Tailwind CSS 4 and TypeScript.
+Available in English and French.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before pushing to `main`, always run:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build      # must succeed — Vercel runs the same build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+Create `.env.local` (never commit it) and add the same values in Vercel →
+Project → Settings → Environment Variables.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `EMAIL_USER` | yes | Gmail address that sends contact-form emails |
+| `EMAIL_PASS` | yes | A Gmail **App Password** for that account (Google Account → Security → App passwords) |
+| `CONTACT_TO` | no | Inbox that receives messages. Defaults to `theloplatforms@gmail.com` |
+| `NEXT_PUBLIC_GA_ID` | no | Google Analytics 4 ID (`G-XXXXXXX`) |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | no | Google Search Console verification code |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things live
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| What | File |
+| --- | --- |
+| Email, phone, office address | `lib/site.ts` (change them here only) |
+| All page text (EN + FR) | `lib/i18n/copy/*.ts` |
+| Blog article list | `data/blogs.ts` |
+| Blog article bodies | `app/blog/[slug]/posts/*.tsx` |
+| Page titles & descriptions | each route's `layout.tsx` → `lib/seo.ts` |
+| Contact & newsletter email sending | `app/api/contact/route.ts` |
+| Old-URL redirects | `next.config.ts` |
 
-## Deploy on Vercel
+### Adding a blog post
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Add an entry to `data/blogs.ts` (the sitemap picks it up automatically).
+2. Add its English/French title and excerpt under `posts` in `lib/i18n/copy/blog.ts`.
+3. Create the article component in `app/blog/[slug]/posts/` and register it in
+   `PostComponents` in `app/blog/[slug]/page.tsx`.

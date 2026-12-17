@@ -3,8 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import PageHeader from "../components/pageHeader";
-import { Database, ArrowRight, ShieldCheck, Zap, Users, Award, Cloud } from 'lucide-react';
+import { Database, ArrowRight, ShieldCheck, Zap, Award, Cloud } from 'lucide-react';
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { serviceDetailsCopy } from "@/lib/i18n/copy/serviceDetails";
 
@@ -157,7 +156,7 @@ const ITInfrastructure = () => {
         </div>
       </section>
 
-      </>
+    </>
   );
 };
 

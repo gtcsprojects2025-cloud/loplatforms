@@ -12,6 +12,12 @@ import {
 } from 'lucide-react';
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { contactCopy } from "@/lib/i18n/copy/contact";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_LINK,
+  OFFICE_ADDRESS,
+} from "@/lib/site";
 
 const Contact = () => {
   const { locale } = useLocale();
@@ -22,7 +28,9 @@ const Contact = () => {
     email: '',
     organisation: '',
     subject: '',
-    message: ''
+    message: '',
+    // Honeypot — hidden from people, filled in by spam bots (see the API route)
+    website: ''
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -42,7 +50,7 @@ const Contact = () => {
 
       if (response.ok) {
         setFormStatus('success');
-        setFormData({ name: '', email: '', organisation: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', organisation: '', subject: '', message: '', website: '' });
       } else {
         setFormStatus('error');
       }
@@ -80,8 +88,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">{copy.labels.email}</p>
-                    <a href="mailto:support@loplatforms.com" className="text-base md:text-xl font-medium break-all hover:text-blue-600 transition-colors">
-                      support@loplatforms.com
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-base md:text-xl font-medium break-all hover:text-blue-600 transition-colors">
+                      {CONTACT_EMAIL}
                     </a>
                   </div>
                 </div>
@@ -92,8 +100,8 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">{copy.labels.phone}</p>
-                    <a href="tel:+2347011871220" className="text-base md:text-xl font-medium break-all hover:text-blue-600 transition-colors">
-                      +234 701 187 1220
+                    <a href={CONTACT_PHONE_LINK} className="text-base md:text-xl font-medium break-all hover:text-blue-600 transition-colors">
+                      {CONTACT_PHONE_DISPLAY}
                     </a>
                   </div>
                 </div>
@@ -104,10 +112,10 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm uppercase tracking-widest text-slate-500 mb-1">{copy.labels.office}</p>
-                    <p className="text-lg leading-tight">
-                      1551 Lycee Place<br />
-                      Ottawa, K1G4B5, Canada
-                    </p>
+                    <address className="not-italic text-lg leading-tight">
+                      {OFFICE_ADDRESS.street}<br />
+                      {OFFICE_ADDRESS.city}, {OFFICE_ADDRESS.postalCode}, {OFFICE_ADDRESS.country}
+                    </address>
                   </div>
                 </div>
 
@@ -141,6 +149,21 @@ const Contact = () => {
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="bg-white border border-slate-100 shadow-xl rounded-3xl p-6 md:p-12">
+                  {/* Honeypot: invisible to people and screen readers, skipped by the keyboard.
+                      Bots that fill in every field get silently ignored by the API. */}
+                  <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+                    <label htmlFor="contact-website">Leave this field empty</label>
+                    <input
+                      id="contact-website"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={handleChange}
+                    />
+                  </div>
+
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <label htmlFor="contact-name" className="block text-sm font-medium text-slate-700 mb-2">{copy.form.fullName}</label>
@@ -148,6 +171,8 @@ const Contact = () => {
                         id="contact-name"
                         type="text"
                         name="name"
+                        autoComplete="name"
+                        maxLength={120}
                         value={formData.name}
                         onChange={handleChange}
                         required
@@ -160,6 +185,8 @@ const Contact = () => {
                         id="contact-organisation"
                         type="text"
                         name="organisation"
+                        autoComplete="organization"
+                        maxLength={200}
                         value={formData.organisation}
                         onChange={handleChange}
                         className="w-full px-5 py-4 border border-slate-200 rounded-2xl focus:border-blue-600 outline-none transition-all"
@@ -173,6 +200,8 @@ const Contact = () => {
                       id="contact-email"
                       type="email"
                       name="email"
+                      autoComplete="email"
+                      maxLength={254}
                       value={formData.email}
                       onChange={handleChange}
                       required
@@ -203,6 +232,7 @@ const Contact = () => {
                     <textarea
                       id="contact-message"
                       name="message"
+                      maxLength={5000}
                       value={formData.message}
                       onChange={handleChange}
                       required
@@ -221,7 +251,10 @@ const Contact = () => {
                   </button>
 
                   {formStatus === 'error' && (
-                    <p className="text-red-600 text-center mt-4">{copy.form.error}</p>
+                    <p role="alert" className="text-red-600 text-center mt-4">
+                      {copy.form.error}{" "}
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>
+                    </p>
                   )}
                 </form>
               )}
@@ -230,7 +263,7 @@ const Contact = () => {
         </div>
       </section>
 
-      </>
+    </>
   );
 };
 

@@ -1,4 +1,12 @@
 // app/web-application-development-company-in-nigeria/PillarSchema.tsx
+//
+// Structured data (JSON-LD) for Google. Note: schema.org URLs must be ABSOLUTE
+// (https://...). Relative paths such as "/" are not valid there
+// and get dropped, so every URL below is built from SITE_URL.
+
+import { CONTACT_EMAIL, CONTACT_PHONE_LINK, SITE_NAME, SITE_URL } from "@/lib/site";
+
+const PAGE_URL = `${SITE_URL}/web-application-development-company-in-nigeria`;
 
 export default function PillarSchema() {
   const serviceSchema = {
@@ -8,7 +16,10 @@ export default function PillarSchema() {
     "serviceType": "Web Application Development",
     "provider": {
       "@type": "Organization",
-      "name": "LOPublications",
+      "name": SITE_NAME,
+      "url": SITE_URL,
+      "email": CONTACT_EMAIL,
+      "telephone": CONTACT_PHONE_LINK.replace("tel:", ""),
     },
     "areaServed": {
       "@type": "Country",
@@ -16,7 +27,7 @@ export default function PillarSchema() {
     },
     "description":
       "Custom web application development for businesses in Nigeria — customer portals, dashboards, SaaS platforms, marketplaces, and internal business applications.",
-    "url": "/web-application-development-company-in-nigeria",
+    "url": PAGE_URL,
   };
 
   const breadcrumbSchema = {
@@ -27,13 +38,13 @@ export default function PillarSchema() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "/",
+        "item": SITE_URL,
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Web Application Development",
-        "item": "/web-application-development-company-in-nigeria",
+        "item": PAGE_URL,
       },
     ],
   };

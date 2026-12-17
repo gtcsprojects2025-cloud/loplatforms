@@ -48,8 +48,8 @@ export default function NavBar() {
   const services = [
     { label: copy.serviceAll, href: "/services" },
     { label: copy.serviceWebsiteDesign, href: "/website_design" },
-    { label: copy.serviceWebApp, href: "/web_app_developement" },
-    { label: copy.serviceMobileApp, href: "/mobile_app_developement" },
+    { label: copy.serviceWebApp, href: "/web_app_development" },
+    { label: copy.serviceMobileApp, href: "/mobile_app_development" },
     { label: copy.serviceInfrastructure, href: "/IT_Infrastructure" },
     { label: copy.serviceGuide, href: "/web-application-development-company-in-nigeria" },
   ];
@@ -68,7 +68,7 @@ export default function NavBar() {
             <div className="w-10 h-10 flex items-center justify-center">
               <Image
                 src="/logo.webp"
-                alt="LO Platform Logo"
+                alt="LO Platforms logo"
                 width={48}
                 height={48}
                 loading="eager"
@@ -138,7 +138,6 @@ export default function NavBar() {
   </div>
 </div>
 
-            {/* Blog — NEW */}
             <Link
               href="/blog"
               className="nav-link text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors"
@@ -222,8 +221,7 @@ export default function NavBar() {
                 )}
               </div>
 
-              {/* Blog — NEW */}
-              <Link href="/blog" onClick={() => setIsMenuOpen(false)}>
+                <Link href="/blog" onClick={() => setIsMenuOpen(false)}>
                 {copy.blog}
               </Link>
 

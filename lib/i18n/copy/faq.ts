@@ -41,9 +41,9 @@ const en = {
         "Security is a top priority. The platform is designed with structured architecture principles that support secure data handling, access control, and system reliability.",
     },
     {
-      question: "What types of organizations benefit most from LO Platform?",
+      question: "What types of organizations benefit most from the LO Platform?",
       answer:
-        "Organizations with complex operational needs — including ministries, enterprises, professional services, and growing businesses that require reliable, scalable, and secure digital systems.",
+        "Organizations with complex operational needs benefit most — including ministries, enterprises, professional services firms, and growing businesses that require reliable, scalable, and secure digital systems.",
     },
     {
       question: "How long does implementation usually take?",
